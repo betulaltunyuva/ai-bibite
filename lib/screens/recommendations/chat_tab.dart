@@ -19,7 +19,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   final RecipeService _recipeService = RecipeService();
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final supabase = Supabase.instance.client;
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   List<Map<String, String>> _messages = [];

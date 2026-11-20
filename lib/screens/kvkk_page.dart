@@ -24,7 +24,7 @@ class _KvkkPageState extends State<KvkkPage> {
   final supabase = Supabase.instance.client;
   bool loading = false;
   bool kvkkAccepted = false;
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
 
   Future<void> acceptKvkk() async {
     if (!kvkkAccepted) return;

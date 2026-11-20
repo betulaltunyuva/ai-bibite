@@ -135,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: GoogleFonts.nunito(
                                 fontSize: 38,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFFFF385C),
+                                color: const Color(0xFF2F6F3E),
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -240,11 +240,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 54,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF385C),
+                          color: const Color(0xFF2F6F3E),
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFFF385C).withOpacity(0.25),
+                              color: const Color(0xFF2F6F3E).withOpacity(0.25),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -283,7 +283,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             "Şifremi Unuttum",
                             style: GoogleFonts.inter(
                               fontSize: 14,
-                              color: const Color(0xFFFF385C).withOpacity(0.8),
+                              color: const Color(0xFF2F6F3E).withOpacity(0.8),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -303,7 +303,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           "Hesabın yok mu? Kaydol",
                           style: GoogleFonts.inter(
                             fontSize: 14,
-                            color: const Color(0xFFFF385C).withOpacity(0.8),
+                            color: const Color(0xFF2F6F3E).withOpacity(0.8),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -334,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.eco,
                 size: 120,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),
@@ -347,7 +347,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.agriculture,
                 size: 100,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),
@@ -360,7 +360,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.restaurant,
                 size: 140,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),
@@ -373,7 +373,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.spa,
                 size: 110,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),
@@ -386,7 +386,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.local_dining,
                 size: 80,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),
@@ -398,7 +398,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.breakfast_dining,
                 size: 90,
-                color: const Color(0xFFFF385C),
+                color: const Color(0xFF2F6F3E),
               ),
             ),
           ),

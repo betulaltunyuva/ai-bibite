@@ -19,7 +19,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
     with SingleTickerProviderStateMixin {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
 
   List<Map<String, dynamic>> _meals = [];
   List<Map<String, dynamic>> _recipes = [];

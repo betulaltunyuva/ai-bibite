@@ -13,7 +13,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController controller = TextEditingController();
   final ChatService chatService = ChatService();
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   List<Map<String, String>> messages = [];

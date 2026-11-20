@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key});
 
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
 
   Future<void> _launchEmail() async {
     final Uri emailUri = Uri(

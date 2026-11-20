@@ -14,7 +14,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
   final TextEditingController _foodController = TextEditingController();
   final GeminiVisionService _geminiService = GeminiVisionService();
   bool _loading = false;
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   Future<void> _analyzeFood() async {

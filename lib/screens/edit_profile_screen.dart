@@ -16,7 +16,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   final Color _softGrey = const Color(0xFFF2F2F2);
   
   String? _selectedGender;

@@ -76,12 +76,12 @@ class WeeklyMacroChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF385C).withOpacity(0.1),
+                  color: const Color(0xFF2E7D32).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.pie_chart,
-                  color: Color(0xFFFF385C),
+                  color: Color(0xFF2E7D32),
                   size: 24,
                 ),
               ),
@@ -318,12 +318,12 @@ class WeeklyMacroChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF385C).withOpacity(0.1),
+                  color: const Color(0xFF2E7D32).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.pie_chart,
-                  color: Color(0xFFFF385C),
+                  color: Color(0xFF2E7D32),
                   size: 24,
                 ),
               ),

@@ -14,7 +14,7 @@ class AnalysisTab extends StatefulWidget {
 class _AnalysisTabState extends State<AnalysisTab> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   Map<String, dynamic>? _profileData;
   bool _loading = true;
   int _waterCount = 0; // Bugün içilen su miktarı (bardak)

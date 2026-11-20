@@ -162,28 +162,28 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
-/// Airbnb tarzı tema: beyaz zemin, mercan vurgu, yuvarlak köşeler.
+/// Tema: logo yeşili vurgu, yuvarlak köşeler.
 ThemeData _buildTheme(Brightness brightness) {
   final isDark = brightness == Brightness.dark;
-  const coral = Color(0xFFFF385C);
-  final bg = isDark ? const Color(0xFF121212) : Colors.white;
-  final surface = isDark ? const Color(0xFF1E1E1E) : Colors.white;
-  final text = isDark ? const Color(0xFFF5F5F5) : const Color(0xFF222222);
-  final border = isDark ? const Color(0xFF2E2E2E) : const Color(0xFFEBEBEB);
+  const brand = Color(0xFF2F6F3E);
+  final bg = isDark ? const Color(0xFF1A1F1C) : const Color(0xFFF6FBF8);
+  final surface = isDark ? const Color(0xFF2A2F2C) : Colors.white;
+  final text = isDark ? const Color(0xFFF5F5F5) : const Color(0xFF1F2D24);
+  final border = isDark ? const Color(0xFF3A3F3C) : const Color(0xFFE2EFE7);
 
   final base = ThemeData(
     useMaterial3: true,
     brightness: brightness,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: coral,
+      seedColor: brand,
       brightness: brightness,
-      primary: coral,
+      primary: brand,
       surface: surface,
     ),
   );
 
   return base.copyWith(
-    primaryColor: coral,
+    primaryColor: brand,
     scaffoldBackgroundColor: bg,
     cardColor: surface,
     dividerColor: border,
@@ -205,7 +205,7 @@ ThemeData _buildTheme(Brightness brightness) {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: coral,
+        backgroundColor: brand,
         foregroundColor: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

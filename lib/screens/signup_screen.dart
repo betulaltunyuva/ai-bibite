@@ -24,7 +24,7 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   
-  final Color _mintColor = const Color(0xFFFF385C);
+  final Color _mintColor = const Color(0xFF2E7D32);
   final Color _softGrey = const Color(0xFFF2F2F2);
   final Color _textGrey = const Color(0xFF9E9E9E);
 

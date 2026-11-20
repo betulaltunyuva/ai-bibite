@@ -70,12 +70,12 @@ class WeeklyCalorieChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF385C).withOpacity(0.1),
+                  color: const Color(0xFF2E7D32).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.local_fire_department,
-                  color: Color(0xFFFF385C),
+                  color: Color(0xFF2E7D32),
                   size: 24,
                 ),
               ),
@@ -102,7 +102,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                 barTouchData: BarTouchData(
                   enabled: true,
                   touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (group) => const Color(0xFFFF385C),
+                    getTooltipColor: (group) => const Color(0xFF2E7D32),
                     tooltipRoundedRadius: 8,
                     tooltipPadding: const EdgeInsets.all(8),
                     tooltipMargin: 8,
@@ -203,8 +203,8 @@ class WeeklyCalorieChart extends StatelessWidget {
                       BarChartRodData(
                         toY: calories.toDouble(),
                         color: isTargetReached
-                            ? const Color(0xFFFF385C)
-                            : const Color(0xFFFF385C).withOpacity(0.6),
+                            ? const Color(0xFF2E7D32)
+                            : const Color(0xFF2E7D32).withOpacity(0.6),
                         width: 24,
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(8),
@@ -267,12 +267,12 @@ class WeeklyCalorieChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF385C).withOpacity(0.1),
+                  color: const Color(0xFF2E7D32).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.local_fire_department,
-                  color: Color(0xFFFF385C),
+                  color: Color(0xFF2E7D32),
                   size: 24,
                 ),
               ),
