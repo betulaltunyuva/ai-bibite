@@ -32,7 +32,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
         ),
         title: Text(
           'Dil Seçimi',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -59,7 +59,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
                     ),
                     title: Text(
                       language['name']!,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
                         color: AppColors.getPrimaryText(context),

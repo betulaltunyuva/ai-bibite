@@ -14,7 +14,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
   final TextEditingController _foodController = TextEditingController();
   final GeminiVisionService _geminiService = GeminiVisionService();
   bool _loading = false;
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   Future<void> _analyzeFood() async {
@@ -75,7 +75,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
         ),
         title: Text(
           'Manuel Yemek Ekle',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
           ),
@@ -89,7 +89,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
           children: [
             Text(
               'Yemek Adı',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
@@ -100,7 +100,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
               controller: _foodController,
               decoration: InputDecoration(
                 hintText: 'Örn: 100 gram tavuklu pilav',
-                hintStyle: GoogleFonts.poppins(color: const Color(0xFF9E9E9E)),
+                hintStyle: GoogleFonts.inter(color: const Color(0xFF9E9E9E)),
                 filled: true,
                 fillColor: _softGrey,
                 border: OutlineInputBorder(
@@ -113,7 +113,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
                 ),
                 contentPadding: const EdgeInsets.all(16),
               ),
-              style: GoogleFonts.poppins(fontSize: 14),
+              style: GoogleFonts.inter(fontSize: 14),
             ),
             const SizedBox(height: 24),
             SizedBox(
@@ -133,7 +133,7 @@ class _ManualFoodEntryScreenState extends State<ManualFoodEntryScreen> {
                     ? const CircularProgressIndicator(color: Colors.white)
                     : Text(
                         'Analiz Et',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,

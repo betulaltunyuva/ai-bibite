@@ -127,14 +127,14 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
         return AlertDialog(
           title: Text(
             'Hesabı Sil',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontWeight: FontWeight.bold,
               color: AppColors.getPrimaryText(context),
             ),
           ),
           content: Text(
             'Bu işlem geri alınamaz. Hesabınız kalıcı olarak silinecektir.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               color: AppColors.getPrimaryText(context),
             ),
           ),
@@ -149,7 +149,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
               },
               child: Text(
                 'Vazgeç',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   color: AppColors.getSecondaryText(context),
                 ),
               ),
@@ -161,7 +161,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
               },
               child: Text(
                 'Evet, Sil',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   color: Colors.red,
                   fontWeight: FontWeight.w600,
                 ),
@@ -208,7 +208,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
           SnackBar(
             content: Text(
               'Hesap silme talebiniz alınmıştır. Hesabınız en kısa sürede silinecektir.',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.inter(),
             ),
             backgroundColor: AppColors.primaryGreen,
             duration: const Duration(seconds: 4),
@@ -266,7 +266,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
         ),
         title: Text(
           'Profil',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -298,7 +298,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                             children: [
                               Text(
                                 _getValue('name'),
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.inter(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: AppColors.getPrimaryText(context),
@@ -307,7 +307,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 _getValue('email'),
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.inter(
                                   fontSize: 14,
                                   color: AppColors.getSecondaryText(context),
                                 ),
@@ -470,7 +470,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                       ),
                       child: Text(
                         'Çıkış Yap',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
@@ -495,7 +495,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                       ),
                       child: Text(
                         'Hesabı Sil',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
@@ -533,7 +533,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(
               title,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.getPrimaryText(context),
@@ -556,7 +556,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
       leading: Icon(icon, color: AppColors.primaryGreen),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: AppColors.getPrimaryText(context),
@@ -564,7 +564,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
       ),
       trailing: Text(
         value,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 14,
           color: value == 'Bilgi Yok' ? AppColors.getSecondaryText(context) : AppColors.getPrimaryText(context),
         ),
@@ -611,7 +611,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
             Expanded(
               child: Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: AppColors.getPrimaryText(context),

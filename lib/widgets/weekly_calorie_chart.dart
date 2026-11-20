@@ -70,19 +70,19 @@ class WeeklyCalorieChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E7D32).withOpacity(0.1),
+                  color: const Color(0xFFFF385C).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.local_fire_department,
-                  color: Color(0xFF2E7D32),
+                  color: Color(0xFFFF385C),
                   size: 24,
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 'Haftalık Kalori Tüketimi',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -102,7 +102,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                 barTouchData: BarTouchData(
                   enabled: true,
                   touchTooltipData: BarTouchTooltipData(
-                    getTooltipColor: (group) => const Color(0xFF2E7D32),
+                    getTooltipColor: (group) => const Color(0xFFFF385C),
                     tooltipRoundedRadius: 8,
                     tooltipPadding: const EdgeInsets.all(8),
                     tooltipMargin: 8,
@@ -111,7 +111,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                       final calories = (weeklyData[groupIndex]['calories'] as num?)?.toInt() ?? 0;
                       return BarTooltipItem(
                         '${_formatDate(date, short: true)}\n$calories kcal',
-                        GoogleFonts.poppins(
+                        GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -139,7 +139,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
                               _formatDate(date),
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.inter(
                                 fontSize: 10,
                                 color: Colors.grey.shade600,
                                 fontWeight: FontWeight.w500,
@@ -161,7 +161,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                         if (value % 500 == 0 || value == maxValue) {
                           return Text(
                             value.toInt().toString(),
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 10,
                               color: Colors.grey.shade600,
                               fontWeight: FontWeight.w500,
@@ -203,8 +203,8 @@ class WeeklyCalorieChart extends StatelessWidget {
                       BarChartRodData(
                         toY: calories.toDouble(),
                         color: isTargetReached
-                            ? const Color(0xFF2E7D32)
-                            : const Color(0xFF2E7D32).withOpacity(0.6),
+                            ? const Color(0xFFFF385C)
+                            : const Color(0xFFFF385C).withOpacity(0.6),
                         width: 24,
                         borderRadius: const BorderRadius.vertical(
                           top: Radius.circular(8),
@@ -229,7 +229,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   'Günlük Hedef: $targetCalories kcal',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: Colors.grey.shade600,
                     fontWeight: FontWeight.w500,
@@ -267,19 +267,19 @@ class WeeklyCalorieChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E7D32).withOpacity(0.1),
+                  color: const Color(0xFFFF385C).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.local_fire_department,
-                  color: Color(0xFF2E7D32),
+                  color: Color(0xFFFF385C),
                   size: 24,
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 'Haftalık Kalori Tüketimi',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -299,7 +299,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Henüz veri yok',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.grey.shade500,
                   ),
@@ -307,7 +307,7 @@ class WeeklyCalorieChart extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Yemek kaydettikçe grafik burada görünecek',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: Colors.grey.shade400,
                   ),

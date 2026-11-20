@@ -15,7 +15,7 @@ class RecommendationsTab extends StatefulWidget {
 }
 
 class _RecommendationsTabState extends State<RecommendationsTab> {
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final ChatService _chatService = ChatService();
@@ -300,7 +300,7 @@ Maksimum 80 kelime, alerjileri dikkate al, Türkçe, sadece öneri.''';
               const SizedBox(height: 16),
               Text(
                 'Öneriler yüklenemedi',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   color: Colors.grey.shade600,
                 ),
@@ -313,7 +313,7 @@ Maksimum 80 kelime, alerjileri dikkate al, Türkçe, sadece öneri.''';
                 ),
                 child: Text(
                   'Tekrar Dene',
-                  style: GoogleFonts.poppins(color: Colors.white),
+                  style: GoogleFonts.inter(color: Colors.white),
                 ),
               ),
             ],
@@ -399,7 +399,7 @@ class RecommendationCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.black87,
@@ -408,7 +408,7 @@ class RecommendationCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   description,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     color: Colors.black54,
                     height: 1.4,

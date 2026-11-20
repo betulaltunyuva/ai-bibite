@@ -19,7 +19,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
     with SingleTickerProviderStateMixin {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   List<Map<String, dynamic>> _meals = [];
   List<Map<String, dynamic>> _recipes = [];
@@ -185,7 +185,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
         ),
         title: Text(
           'Yemek Geçmişi',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -202,11 +202,11 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
               labelColor: AppColors.primaryGreen,
               unselectedLabelColor: AppColors.getSecondaryText(context),
               indicatorColor: AppColors.primaryGreen,
-              labelStyle: GoogleFonts.poppins(
+              labelStyle: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
               ),
-              unselectedLabelStyle: GoogleFonts.poppins(
+              unselectedLabelStyle: GoogleFonts.inter(
                 fontWeight: FontWeight.normal,
                 fontSize: 14,
               ),
@@ -267,7 +267,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                                   const SizedBox(width: 8),
                                   Text(
                                     _getFormattedDateSync(),
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.inter(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.primaryGreen,
@@ -310,7 +310,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                                       const SizedBox(height: 16),
                                       Text(
                                         'Bu tarihte yemek kaydı yok',
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.inter(
                                           fontSize: 16,
                                           color: AppColors.getSecondaryText(context),
                                         ),
@@ -375,7 +375,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                                   const SizedBox(width: 8),
                                   Text(
                                     _getFormattedDateSync(),
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.inter(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.primaryGreen,
@@ -418,7 +418,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                                       const SizedBox(height: 16),
                                       Text(
                                         'Bu tarihte tarif kaydınız yok',
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.inter(
                                           fontSize: 16,
                                           color: AppColors.getSecondaryText(context),
                                         ),
@@ -426,7 +426,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                                       const SizedBox(height: 8),
                                       Text(
                                         'Öneriler sekmesinden tarif kaydedebilirsiniz',
-                                        style: GoogleFonts.poppins(
+                                        style: GoogleFonts.inter(
                                           fontSize: 12,
                                           color: AppColors.getSecondaryText(context),
                                         ),
@@ -525,7 +525,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                   // Yemek Adı
                   Text(
                     mealName,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -540,7 +540,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                       const SizedBox(width: 4),
                       Text(
                         '$calories kcal',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: Colors.black87,
@@ -584,7 +584,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
       ),
       child: Text(
         '$label: $value',
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 11,
           fontWeight: FontWeight.w500,
           color: Colors.black87,
@@ -648,7 +648,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                   // Tarif Adı
                   Text(
                     title,
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -658,7 +658,7 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
                     const SizedBox(height: 8),
                     Text(
                       formattedDate,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: Colors.grey.shade600,
                       ),

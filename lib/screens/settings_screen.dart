@@ -127,14 +127,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         return AlertDialog(
           title: Text(
             'Hesabı Sil',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontWeight: FontWeight.bold,
               color: AppColors.getPrimaryText(context),
             ),
           ),
           content: Text(
             'Bu işlem geri alınamaz. Hesabınız kalıcı olarak silinecektir.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               color: AppColors.getPrimaryText(context),
             ),
           ),
@@ -149,7 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
               child: Text(
                 'Vazgeç',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   color: AppColors.getSecondaryText(context),
                 ),
               ),
@@ -161,7 +161,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               },
               child: Text(
                 'Evet, Sil',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   color: Colors.red,
                   fontWeight: FontWeight.w600,
                 ),
@@ -208,7 +208,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SnackBar(
             content: Text(
               'Hesap silme talebiniz alınmıştır. Hesabınız en kısa sürede silinecektir.',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.inter(),
             ),
             backgroundColor: AppColors.primaryGreen,
             duration: const Duration(seconds: 4),
@@ -241,7 +241,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         title: Text(
           'Ayarlar',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -434,7 +434,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       builder: (context) => AlertDialog(
                         title: Text(
                           'AI BiBite',
-                          style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+                          style: GoogleFonts.inter(fontWeight: FontWeight.bold),
                         ),
                         content: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -442,12 +442,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           children: [
                             Text(
                               'Versiyon: 1.0.0',
-                              style: GoogleFonts.poppins(),
+                              style: GoogleFonts.inter(),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               'Sağlıklı yaşam asistanınız',
-                              style: GoogleFonts.poppins(),
+                              style: GoogleFonts.inter(),
                             ),
                           ],
                         ),
@@ -456,7 +456,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             onPressed: () => Navigator.pop(context),
                             child: Text(
                               'Tamam',
-                              style: GoogleFonts.poppins(color: AppColors.primaryGreen),
+                              style: GoogleFonts.inter(color: AppColors.primaryGreen),
                             ),
                           ),
                         ],
@@ -483,7 +483,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: Text(
                   'Çıkış Yap',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -508,7 +508,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: Text(
                   'Hesabı Sil',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -540,7 +540,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(
               title,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.getPrimaryText(context),
@@ -572,7 +572,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 15,
           fontWeight: FontWeight.w600,
           color: enabled ? AppColors.getPrimaryText(context) : Colors.grey,
@@ -580,7 +580,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 13,
           color: enabled ? AppColors.getSecondaryText(context) : Colors.grey,
         ),
@@ -610,7 +610,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 15,
           fontWeight: FontWeight.w600,
           color: AppColors.getPrimaryText(context),
@@ -618,7 +618,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 13,
           color: AppColors.getSecondaryText(context),
         ),

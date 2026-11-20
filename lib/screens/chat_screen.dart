@@ -13,7 +13,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController controller = TextEditingController();
   final ChatService chatService = ChatService();
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   List<Map<String, String>> messages = [];
@@ -151,7 +151,7 @@ class _ChatScreenState extends State<ChatScreen> {
         Flexible(
           child: RichText(
             text: TextSpan(
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 14,
                 color: AppColors.getPrimaryText(context),
                 height: 1.5,
@@ -267,7 +267,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
         title: Text(
           "AI BiBite",
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
             fontSize: 18,
@@ -307,7 +307,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: isUser
                         ? Text(
                             text,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 14,
                               color: Colors.white,
                               height: 1.5,
@@ -328,7 +328,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     controller: controller,
                     decoration: InputDecoration(
                       hintText: "Bir şey yaz...",
-                      hintStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      hintStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -343,7 +343,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),

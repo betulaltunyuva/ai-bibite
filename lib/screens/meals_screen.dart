@@ -512,20 +512,20 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
       builder: (context) => AlertDialog(
         title: Text(
           'Fotoğrafı Sil',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
           ),
         ),
         content: Text(
           'Bu fotoğrafı silmek istediğinize emin misiniz?',
-          style: GoogleFonts.poppins(),
+          style: GoogleFonts.inter(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               'İptal',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 color: Colors.grey,
               ),
             ),
@@ -534,7 +534,7 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
             onPressed: () => Navigator.pop(context, true),
             child: Text(
               'Sil',
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 color: Colors.red,
                 fontWeight: FontWeight.w600,
               ),
@@ -573,7 +573,7 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
           SnackBar(
             content: Text(
               'Fotoğraf silindi',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.inter(),
             ),
             backgroundColor: Colors.green,
             duration: const Duration(seconds: 2),
@@ -586,7 +586,7 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
           SnackBar(
             content: Text(
               'Fotoğraf silinirken hata: $e',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.inter(),
             ),
             backgroundColor: Colors.red,
           ),
@@ -624,102 +624,108 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final totalCalories =
+        _meals.values.fold<int>(0, (sum, m) => sum + m.calories);
+    final titleColor = AppColors.getPrimaryText(context);
+    final subtitleColor = AppColors.getSecondaryText(context);
+
     return Scaffold(
-      backgroundColor: Theme.of(context).brightness == Brightness.dark 
-          ? AppColors.getBackground(context)
-          : MealsTheme.background,
+      backgroundColor: AppColors.getBackground(context),
       appBar: AppBar(
-        backgroundColor: Theme.of(context).brightness == Brightness.dark 
-            ? AppColors.getCardBackground(context)
-            : MealsTheme.cardSurface,
+        backgroundColor: AppColors.getBackground(context),
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: MealsTheme.primary),
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: titleColor, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
-          'Öğünler',
-          style: GoogleFonts.poppins(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: MealsTheme.titleText,
-            letterSpacing: -0.5,
-          ),
-        ),
-        centerTitle: true,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Bilgilendirme
+            Text(
+              'Öğünler',
+              style: GoogleFonts.inter(
+                fontSize: 30,
+                fontWeight: FontWeight.w800,
+                color: titleColor,
+                letterSpacing: -0.8,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Bugün öğünlerini fotoğrafla, kalorini takip et.',
+              style: GoogleFonts.inter(fontSize: 14, color: subtitleColor),
+            ),
+            const SizedBox(height: 20),
+
+            // Günlük toplam
             Container(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
               decoration: BoxDecoration(
-                color: MealsTheme.bannerBackground,
+                color: AppColors.getCardBackground(context),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: MealsTheme.bannerBorder,
-                  width: 1.5,
-                ),
-                boxShadow: [MealsTheme.softShadow],
+                border: Border.all(color: AppColors.getBorderDivider(context)),
+                boxShadow: isDark ? null : [MealsTheme.softShadow],
               ),
               child: Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(10),
+                    padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: MealsTheme.bannerBorder.withOpacity(0.5),
+                      color: MealsTheme.primary.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(Icons.info_outline_rounded, color: MealsTheme.bannerIcon, size: 22),
+                    child: const Icon(Icons.local_fire_department_rounded,
+                        color: MealsTheme.primary, size: 24),
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: 16),
                   Expanded(
-                    child: Text(
-                      'Kalori değerleri tahminidir ve yaklaşık değerlerdir.',
-                      style: GoogleFonts.poppins(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w500,
-                        color: MealsTheme.bannerIcon,
-                        height: 1.4,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Bugün toplam',
+                          style: GoogleFonts.inter(fontSize: 13, color: subtitleColor),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '$totalCalories kcal',
+                          style: GoogleFonts.inter(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: titleColor,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(Icons.info_outline_rounded, size: 15, color: subtitleColor),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'Kalori değerleri tahminidir ve yaklaşık değerlerdir.',
+                    style: GoogleFonts.inter(fontSize: 12, color: subtitleColor),
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 28),
-            
-            // Sabah - Pastel sarı
-            _buildMealCard(
-              context,
-              'Sabah',
-              'sabah',
-              Icons.wb_sunny_rounded,
-              MealsTheme.accentMorning,
-            ),
-            const SizedBox(height: 24),
-            
-            // Öğle - Pastel pembe
-            _buildMealCard(
-              context,
-              'Öğle',
-              'ogle',
-              Icons.restaurant_menu_rounded,
-              MealsTheme.accentLunch,
-            ),
-            const SizedBox(height: 24),
-            
-            // Akşam - Pastel lavanta
-            _buildMealCard(
-              context,
-              'Akşam',
-              'aksam',
-              Icons.dinner_dining_rounded,
-              MealsTheme.accentDinner,
-            ),
+
+            _buildMealCard(context, 'Sabah', 'sabah', Icons.wb_sunny_rounded, MealsTheme.accentMorning),
+            const SizedBox(height: 32),
+            _buildMealCard(context, 'Öğle', 'ogle', Icons.restaurant_menu_rounded, MealsTheme.accentLunch),
+            const SizedBox(height: 32),
+            _buildMealCard(context, 'Akşam', 'aksam', Icons.dinner_dining_rounded, MealsTheme.accentDinner),
           ],
         ),
       ),
@@ -727,142 +733,97 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
   }
 
   Widget _buildPhotoSection(String mealType, MealData? meal, bool hasPhoto) {
-    // Fotoğraf kontrolü - hasPhoto parametresine güvenme, direkt imagePath kontrol et
     final imagePath = meal?.imagePath;
     final actuallyHasPhoto = imagePath != null && imagePath.isNotEmpty;
-    
-    print('_buildPhotoSection: $mealType - imagePath: $imagePath, actuallyHasPhoto: $actuallyHasPhoto, hasPhoto param: $hasPhoto');
-    
-    // Fotoğraf yoksa placeholder göster
-    if (!actuallyHasPhoto || meal == null) {
-      return Container(
-        height: 240,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          color: MealsTheme.cardSurface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: MealsTheme.cardBorder,
-            width: 1.5,
-            style: BorderStyle.solid,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    const double photoHeight = 220;
+
+    Widget errorBox() => Container(
+          color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF1F1F1),
+          child: const Center(
+            child: Icon(Icons.broken_image_outlined, size: 40, color: Colors.grey),
           ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(22),
-              decoration: BoxDecoration(
-                color: MealsTheme.inputBackground,
-                shape: BoxShape.circle,
+        );
+
+    // Fotoğraf yoksa placeholder
+    if (!actuallyHasPhoto || meal == null) {
+      return InkWell(
+        onTap: () => _addMealPhoto(mealType),
+        borderRadius: BorderRadius.circular(20),
+        child: Container(
+          height: photoHeight,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: isDark ? const Color(0xFF2A2A2A) : const Color(0xFFF7F7F7),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.getBorderDivider(context)),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.add_a_photo_outlined,
+                  size: 38, color: AppColors.getSecondaryText(context)),
+              const SizedBox(height: 12),
+              Text(
+                'Fotoğraf ekle',
+                style: GoogleFonts.inter(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.getPrimaryText(context),
+                ),
               ),
-              child: Icon(
-                Icons.add_photo_alternate_rounded,
-                size: 52,
-                color: MealsTheme.descriptionText,
+              const SizedBox(height: 4),
+              Text(
+                'Yemeğini kaydet',
+                style: GoogleFonts.inter(
+                  fontSize: 13,
+                  color: AppColors.getSecondaryText(context),
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Fotoğraf ekle',
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: MealsTheme.titleText,
-                letterSpacing: 0.2,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'Yemeğinizi kaydedin',
-              style: GoogleFonts.poppins(
-                fontSize: 13,
-                color: MealsTheme.descriptionText,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
 
-    // Fotoğraf varsa göster
     final isNetworkImage = imagePath.startsWith('http');
 
     return Stack(
       children: [
-        Container(
-          height: 240,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [MealsTheme.cardShadow],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: SizedBox(
+            height: photoHeight,
+            width: double.infinity,
             child: isNetworkImage
                 ? Image.network(
                     imagePath,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Colors.grey.shade200,
-                              Colors.grey.shade100,
-                            ],
-                          ),
-                        ),
-                        child: const Center(
-                          child: Icon(Icons.error_outline_rounded, size: 48, color: Colors.grey),
-                        ),
-                      );
-                    },
+                    errorBuilder: (context, error, stackTrace) => errorBox(),
                   )
                 : Image.file(
                     File(imagePath),
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Colors.grey.shade200,
-                              Colors.grey.shade100,
-                            ],
-                          ),
-                        ),
-                        child: const Center(
-                          child: Icon(Icons.error_outline_rounded, size: 48, color: Colors.grey),
-                        ),
-                      );
-                    },
+                    errorBuilder: (context, error, stackTrace) => errorBox(),
                   ),
           ),
         ),
         Positioned(
-          top: 14,
-          right: 14,
+          top: 12,
+          right: 12,
           child: GestureDetector(
             onTap: () => _deleteMealPhoto(mealType),
             child: Container(
-              padding: const EdgeInsets.all(11),
+              padding: const EdgeInsets.all(9),
               decoration: BoxDecoration(
-                color: Colors.red.shade500,
+                color: Colors.white,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.red.withOpacity(0.4),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                    spreadRadius: 0,
-                  ),
-                ],
+                boxShadow: [MealsTheme.softShadow],
               ),
               child: const Icon(
                 Icons.delete_outline_rounded,
-                color: Colors.white,
-                size: 22,
+                color: Color(0xFF222222),
+                size: 20,
               ),
             ),
           ),
@@ -879,261 +840,130 @@ class _MealsScreenState extends State<MealsScreen> with WidgetsBindingObserver {
     Color accentColor,
   ) {
     final meal = _meals[mealType];
-    // hasPhoto hesaplaması - null-safe
-    final hasPhoto = meal != null && 
-                     meal.imagePath != null && 
-                     meal.imagePath!.isNotEmpty;
+    final hasPhoto = meal != null &&
+        meal.imagePath != null &&
+        meal.imagePath!.isNotEmpty;
     final calories = meal?.calories ?? 0;
-    final mealId = meal?.mealId;
-    
-    // KART HER ZAMAN RENDER EDİLECEK - koşullu render YOK
-    print('_buildMealCard RENDER: $mealType - calories: $calories, hasPhoto: $hasPhoto, mealId: $mealId, meal exists: ${meal != null}');
-    
-    // Debug: State kontrolü
-    print('_buildMealCard: $mealType - calories: $calories, hasPhoto: $hasPhoto, mealId: $mealId');
-    print('_buildMealCard: $mealType - meal object: ${meal != null ? "exists" : "null"}');
-    print('_buildMealCard: $mealType - _meals map keys: ${_meals.keys.toList()}');
-    
-    // KART HER ZAMAN RENDER EDİLECEK - koşullu render YOK
+    final titleColor = AppColors.getPrimaryText(context);
+    final subtitleColor = AppColors.getSecondaryText(context);
+    final borderColor = AppColors.getBorderDivider(context);
 
-    return Container(
-      decoration: BoxDecoration(
-        color: MealsTheme.cardSurface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: MealsTheme.cardBorder,
-          width: 1,
-        ),
-        boxShadow: [MealsTheme.cardShadow],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Başlık bölümü - hafif pastel arka plan
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              color: accentColor.withOpacity(0.15),
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(24),
-                topRight: Radius.circular(24),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Başlık satırı
+        Row(
+          children: [
+            Icon(icon, color: titleColor, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                title,
+                style: GoogleFonts.inter(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: titleColor,
+                  letterSpacing: -0.3,
+                ),
               ),
             ),
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: accentColor,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [MealsTheme.softShadow],
-                  ),
-                  child: Icon(icon, color: MealsTheme.primary, size: 24),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: calories > 0
+                    ? MealsTheme.primary.withOpacity(0.1)
+                    : borderColor.withOpacity(0.6),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                calories > 0 ? '$calories kcal' : 'Henüz eklenmedi',
+                style: GoogleFonts.inter(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: calories > 0 ? MealsTheme.primary : subtitleColor,
                 ),
-                const SizedBox(width: 18),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: GoogleFonts.poppins(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: MealsTheme.titleText,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      // Kalori her zaman gösterilsin (0 olsa bile)
-                      const SizedBox(height: 6),
-                      Text(
-                        calories > 0 ? '$calories kcal' : 'Henüz eklenmedi',
-                        style: GoogleFonts.poppins(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: calories > 0 ? MealsTheme.descriptionText : MealsTheme.descriptionText.withOpacity(0.6),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                // Kalori badge her zaman gösterilsin (0 olsa bile)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    color: calories > 0 ? accentColor : accentColor.withOpacity(0.3),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.local_fire_department_rounded, color: MealsTheme.primary, size: 16),
-                      const SizedBox(width: 6),
-                      Text(
-                        calories > 0 ? '$calories' : '0',
-                        style: GoogleFonts.poppins(
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                          color: MealsTheme.primary,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(22),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-          
-                // Fotoğraf - HER ZAMAN göster (fotoğraf varsa fotoğraf, yoksa placeholder)
-                _buildPhotoSection(mealType, meal, hasPhoto),
-                const SizedBox(height: 22),
-                const SizedBox(height: 22),
-                
-                // Fotoğraf butonları
-                Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: MealsTheme.primary,
-                          borderRadius: BorderRadius.circular(16),
-                          boxShadow: [MealsTheme.softShadow],
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () => _takeMealPhoto(mealType),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 22),
-                                  const SizedBox(width: 10),
-                                  Text(
-                                    'Fotoğraf Çek',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 15.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
-                                      letterSpacing: 0.3,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: MealsTheme.secondaryBorder,
-                            width: 2,
-                          ),
-                          borderRadius: BorderRadius.circular(16),
-                          color: MealsTheme.cardSurface,
-                        ),
-                        child: Material(
-                          color: Colors.transparent,
-                          child: InkWell(
-                            onTap: () => _addMealPhoto(mealType),
-                            borderRadius: BorderRadius.circular(16),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.photo_library_rounded, color: MealsTheme.secondaryText, size: 20),
-                                  const SizedBox(width: 8),
-                                  Flexible(
-                                    child: Text(
-                                      'Galeriden Seç',
-                                      style: GoogleFonts.poppins(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: MealsTheme.secondaryText,
-                                        letterSpacing: 0.2,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 22),
-                
-                // Açıklama
-                Container(
-                  decoration: BoxDecoration(
-                    color: MealsTheme.inputBackground,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: MealsTheme.cardBorder,
-                      width: 1,
-                    ),
+          ],
+        ),
+        const SizedBox(height: 14),
+
+        _buildPhotoSection(mealType, meal, hasPhoto),
+        const SizedBox(height: 14),
+
+        // Fotoğraf butonları
+        Row(
+          children: [
+            Expanded(
+              child: ElevatedButton.icon(
+                onPressed: () => _takeMealPhoto(mealType),
+                icon: const Icon(Icons.camera_alt_rounded, size: 18),
+                label: const Text('Fotoğraf Çek'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: MealsTheme.primary,
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  child: TextField(
-                    controller: TextEditingController(text: meal?.description ?? ''),
-                    onChanged: (value) {
-                      setState(() {
-                        _meals[mealType] = MealData(
-                          imagePath: meal?.imagePath,
-                          description: value.isEmpty ? null : value,
-                          calories: meal?.calories ?? 0,
-                          mealId: meal?.mealId,
-                        );
-                      });
-                      // Debounce ile kaydet
-                      Future.delayed(const Duration(milliseconds: 500), () {
-                        _saveDescription(mealType, value);
-                      });
-                    },
-                    decoration: InputDecoration(
-                      labelText: 'Açıklama (İsteğe bağlı)',
-                      labelStyle: GoogleFonts.poppins(
-                        color: MealsTheme.descriptionText,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      hintText: 'Örn: Ev yapımı, dışarıda yedim...',
-                      hintStyle: GoogleFonts.poppins(
-                        color: MealsTheme.descriptionText.withOpacity(0.6),
-                        fontSize: 14,
-                      ),
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      contentPadding: const EdgeInsets.all(18),
-                    ),
-                    style: GoogleFonts.poppins(
-                      fontSize: 14.5,
-                      color: MealsTheme.titleText,
-                    ),
-                    maxLines: 2,
-                  ),
+                  textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
-              ],
+              ),
             ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () => _addMealPhoto(mealType),
+                icon: const Icon(Icons.photo_library_outlined, size: 18),
+                label: const Text('Galeriden Seç'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: titleColor,
+                  side: BorderSide(color: titleColor.withOpacity(0.85)),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+
+        // Açıklama
+        TextFormField(
+          key: ValueKey('desc_${mealType}_${meal?.mealId}'),
+          initialValue: meal?.description ?? '',
+          onChanged: (value) {
+            setState(() {
+              _meals[mealType] = MealData(
+                imagePath: meal?.imagePath,
+                description: value.isEmpty ? null : value,
+                calories: meal?.calories ?? 0,
+                mealId: meal?.mealId,
+              );
+            });
+            // Debounce ile kaydet
+            Future.delayed(const Duration(milliseconds: 500), () {
+              _saveDescription(mealType, value);
+            });
+          },
+          maxLines: 2,
+          style: GoogleFonts.inter(fontSize: 14, color: titleColor),
+          decoration: InputDecoration(
+            hintText: 'Not ekle (örn: ev yapımı, dışarıda yedim)',
+            hintStyle: GoogleFonts.inter(
+              fontSize: 14,
+              color: subtitleColor.withOpacity(0.8),
+            ),
+            contentPadding: const EdgeInsets.all(16),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 28),
+        Divider(color: borderColor, height: 1),
+      ],
     );
   }
 }

@@ -16,7 +16,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final supabase = Supabase.instance.client;
   
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   
   String? _selectedGender;
@@ -281,7 +281,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -317,7 +317,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 value: item,
                 child: Text(
                   item,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: AppColors.getPrimaryText(context),
                   ),
@@ -326,7 +326,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             }).toList(),
             onChanged: onChanged,
             validator: validator,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: AppColors.getPrimaryText(context),
             ),
@@ -350,7 +350,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -375,7 +375,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
             contentPadding: const EdgeInsets.all(16),
           ),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             color: AppColors.getPrimaryText(context),
           ),
@@ -407,7 +407,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -445,7 +445,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             : selectedItems.length == 1
                                 ? selectedItems.first
                                 : '${selectedItems.length} seçim yapıldı',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: selectedItems.isEmpty && !showOther
                           ? AppColors.getSecondaryText(context)
@@ -478,7 +478,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               contentPadding: const EdgeInsets.all(12),
             ),
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: AppColors.getPrimaryText(context),
             ),
@@ -509,7 +509,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         builder: (context, setDialogState) => AlertDialog(
           title: Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -522,7 +522,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   return CheckboxListTile(
                     title: Text(
                       item,
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.inter(fontSize: 14),
                     ),
                     value: isSelected,
                     onChanged: (checked) {
@@ -541,7 +541,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 CheckboxListTile(
                   title: Text(
                     'Diğer',
-                    style: GoogleFonts.poppins(fontSize: 14),
+                    style: GoogleFonts.inter(fontSize: 14),
                   ),
                   value: tempShowOther,
                   onChanged: (checked) {
@@ -568,7 +568,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         borderSide: BorderSide(color: AppColors.primaryGreen, width: 2),
                       ),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -582,7 +582,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'İptal',
-                style: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                style: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
               ),
             ),
             TextButton(
@@ -600,7 +600,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
               child: Text(
                 'Tamam',
-                style: GoogleFonts.poppins(color: AppColors.primaryGreen, fontWeight: FontWeight.w600),
+                style: GoogleFonts.inter(color: AppColors.primaryGreen, fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -615,7 +615,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         Text(
           'Cinsiyet',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -659,7 +659,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 8),
             Text(
               label,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                 color: isSelected ? AppColors.primaryGreen : AppColors.getPrimaryText(context),
@@ -684,7 +684,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         title: Text(
           'Profil Bilgileri',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -736,7 +736,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         children: [
                           Text(
                             'Sağlık Profiliniz',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: AppColors.primaryGreen,
@@ -745,7 +745,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           const SizedBox(height: 4),
                           Text(
                             'Kişiselleştirilmiş öneriler için bilgilerinizi girin',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 12,
                               color: AppColors.getSecondaryText(context),
                             ),
@@ -767,7 +767,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Text(
                     'Doğum Yılı',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.getPrimaryText(context),
@@ -792,7 +792,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -943,7 +943,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ? const CircularProgressIndicator(color: Colors.white)
                       : Text(
                           'Kaydet',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,

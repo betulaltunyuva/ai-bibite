@@ -16,7 +16,7 @@ class DiaryDetailScreen extends StatefulWidget {
 }
 
 class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   Future<void> deleteDiaryEntry() async {
     try {
@@ -81,7 +81,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
         ),
         title: Text(
           'Yemek Detayı',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
           ),
@@ -96,7 +96,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
             // Yemek Adı
             Text(
               foodName,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,
@@ -111,7 +111,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 const SizedBox(width: 8),
                 Text(
                   formattedDate,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.grey.shade600,
                   ),
@@ -184,7 +184,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 ),
                 child: Text(
                   'Bu Kaydı Sil',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -228,7 +228,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: Colors.grey.shade600,
                   ),
@@ -236,7 +236,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 const SizedBox(height: 4),
                 Text(
                   value,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
@@ -267,7 +267,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               const SizedBox(width: 8),
               Text(
                 'Alerjenler',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.red.shade700,
@@ -289,7 +289,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 ),
                 child: Text(
                   allergenStr,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: Colors.red.shade900,
                     fontWeight: FontWeight.w500,
@@ -320,7 +320,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               const SizedBox(width: 8),
               Text(
                 'AI Özet Yorumu',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.blue.shade700,
@@ -331,7 +331,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
           const SizedBox(height: 12),
           Text(
             summary,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: Colors.black87,
               height: 1.5,

@@ -132,7 +132,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         ),
         title: Text(
           'Şifre Değiştir',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -158,7 +158,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   children: [
                     Text(
                       'Şifrenizi güvenli tutun',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.getPrimaryText(context),
@@ -167,7 +167,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     const SizedBox(height: 8),
                     Text(
                       ValidationService.getPasswordRequirements(),
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         color: AppColors.getSecondaryText(context),
                       ),
@@ -226,7 +226,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         )
                       : Text(
                           'Şifreyi Güncelle',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
@@ -271,9 +271,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         },
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+          labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
           hintText: hint,
-          hintStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context).withOpacity(0.6)),
+          hintStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context).withOpacity(0.6)),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
@@ -286,7 +286,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             onPressed: onToggle,
           ),
         ),
-        style: GoogleFonts.poppins(color: AppColors.getPrimaryText(context)),
+        style: GoogleFonts.inter(color: AppColors.getPrimaryText(context)),
       ),
     );
   }

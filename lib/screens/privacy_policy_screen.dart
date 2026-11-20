@@ -31,7 +31,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             SnackBar(
               content: Text(
                 'URL açılamadı. Lütfen internet bağlantınızı kontrol edin veya tarayıcınızı manuel olarak açın.',
-                style: GoogleFonts.poppins(),
+                style: GoogleFonts.inter(),
               ),
               backgroundColor: Colors.orange,
               duration: const Duration(seconds: 4),
@@ -45,7 +45,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           SnackBar(
             content: Text(
               'Bir hata oluştu: ${e.toString()}',
-              style: GoogleFonts.poppins(),
+              style: GoogleFonts.inter(),
             ),
             backgroundColor: Colors.red,
             duration: const Duration(seconds: 3),
@@ -68,7 +68,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
         ),
         title: Text(
           'Gizlilik Politikası',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -107,7 +107,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               // Kısa Açıklama Metni
               Text(
                 'AI Bi\'Bite kullanıcı gizliliğine önem verir. Uygulama kapsamında kullanıcıdan alınan veriler, yalnızca hizmetin sunulması ve kullanıcı deneyiminin iyileştirilmesi amacıyla kullanılır.',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   color: AppColors.getPrimaryText(context),
                   height: 1.6,
@@ -175,7 +175,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       Flexible(
                         child: Text(
                           'Gizlilik Politikasının\nTamamını Görüntüle',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
@@ -234,7 +234,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.getPrimaryText(context),
@@ -243,7 +243,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   content,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: AppColors.getSecondaryText(context),
                     height: 1.4,

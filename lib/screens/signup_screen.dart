@@ -24,7 +24,7 @@ class _SignupScreenState extends State<SignupScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
   
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   final Color _textGrey = const Color(0xFF9E9E9E);
 
@@ -132,7 +132,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   // Başlık
                   Text(
                     "Yeni Hesap Oluştur",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: AppColors.getPrimaryText(context),
@@ -141,7 +141,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   const SizedBox(height: 8),
                   Text(
                     "Hesabınızı oluşturun ve başlayın",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getSecondaryText(context),
                     ),
@@ -153,7 +153,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: nameController,
                     decoration: InputDecoration(
                       labelText: "İsim",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -168,7 +168,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -186,7 +186,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     controller: surnameController,
                     decoration: InputDecoration(
                       labelText: "Soyisim",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -201,7 +201,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -220,7 +220,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: "E-posta",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -235,7 +235,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -257,7 +257,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
                       labelText: "Şifre",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -283,7 +283,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         },
                       ),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -299,7 +299,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     obscureText: _obscureConfirmPassword,
                     decoration: InputDecoration(
                       labelText: "Şifre Tekrar",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -325,7 +325,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         },
                       ),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -366,7 +366,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : Text(
                                   "Kaydol",
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,

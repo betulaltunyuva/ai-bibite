@@ -16,7 +16,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   
   String? _selectedGender;
@@ -306,7 +306,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -342,7 +342,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 value: item,
                 child: Text(
                   item,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: AppColors.getPrimaryText(context),
                   ),
@@ -351,7 +351,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             }).toList(),
             onChanged: onChanged,
             validator: validator,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: AppColors.getPrimaryText(context),
             ),
@@ -376,7 +376,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -402,7 +402,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             ),
             contentPadding: const EdgeInsets.all(16),
           ),
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             color: AppColors.getPrimaryText(context),
           ),
@@ -434,7 +434,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -472,7 +472,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             : selectedItems.length == 1
                                 ? selectedItems.first
                                 : '${selectedItems.length} seçim yapıldı',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: selectedItems.isEmpty && !showOther
                           ? AppColors.getSecondaryText(context)
@@ -505,7 +505,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               ),
               contentPadding: const EdgeInsets.all(12),
             ),
-            style: GoogleFonts.poppins(fontSize: 14),
+            style: GoogleFonts.inter(fontSize: 14),
           ),
         ],
         const SizedBox(height: 16),
@@ -533,7 +533,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         builder: (context, setDialogState) => AlertDialog(
           title: Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -546,7 +546,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   return CheckboxListTile(
                     title: Text(
                       item,
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.inter(fontSize: 14),
                     ),
                     value: isSelected,
                     onChanged: (checked) {
@@ -565,7 +565,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 CheckboxListTile(
                   title: Text(
                     'Diğer',
-                    style: GoogleFonts.poppins(fontSize: 14),
+                    style: GoogleFonts.inter(fontSize: 14),
                   ),
                   value: tempShowOther,
                   onChanged: (checked) {
@@ -592,7 +592,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         borderSide: BorderSide(color: AppColors.primaryGreen, width: 2),
                       ),
                     ),
-                    style: GoogleFonts.poppins(fontSize: 14),
+                    style: GoogleFonts.inter(fontSize: 14),
                   ),
                 ],
               ],
@@ -603,7 +603,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'İptal',
-                style: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                style: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
               ),
             ),
             TextButton(
@@ -621,7 +621,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               },
               child: Text(
                 'Tamam',
-                style: GoogleFonts.poppins(color: AppColors.primaryGreen, fontWeight: FontWeight.w600),
+                style: GoogleFonts.inter(color: AppColors.primaryGreen, fontWeight: FontWeight.w600),
               ),
             ),
           ],
@@ -636,7 +636,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       children: [
         Text(
           'Cinsiyet',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -680,7 +680,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             const SizedBox(width: 8),
             Text(
               label,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                 color: isSelected ? AppColors.primaryGreen : AppColors.getPrimaryText(context),
@@ -705,7 +705,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         ),
         title: Text(
           'Profili Düzenle',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -759,7 +759,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               children: [
                                 Text(
                                   'Profil Düzenleme',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.primaryGreen,
@@ -768,7 +768,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                                 const SizedBox(height: 4),
                                 Text(
                                   'Bilgilerinizi güncelleyin',
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.inter(
                                     fontSize: 12,
                                     color: AppColors.getSecondaryText(context),
                                   ),
@@ -790,7 +790,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       children: [
                         Text(
                           'Doğum Yılı',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.getPrimaryText(context),
@@ -816,7 +816,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ),
                             contentPadding: const EdgeInsets.all(16),
                           ),
-                          style: GoogleFonts.poppins(fontSize: 14),
+                          style: GoogleFonts.inter(fontSize: 14),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
                               return 'Lütfen doğum yılınızı girin';
@@ -966,7 +966,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             ? const CircularProgressIndicator(color: Colors.white)
                             : Text(
                                 'Güncelle',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.inter(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,

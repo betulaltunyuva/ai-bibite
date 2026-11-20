@@ -15,7 +15,7 @@ class RecommendationsScreen extends StatefulWidget {
 class _RecommendationsScreenState extends State<RecommendationsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   
   // Widget'ları sabit tutmak için - state korunması için
   late final List<Widget> _tabViews;
@@ -64,7 +64,7 @@ class _RecommendationsScreenState extends State<RecommendationsScreen>
         ),
         title: Text(
           'Öneriler',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -75,11 +75,11 @@ class _RecommendationsScreenState extends State<RecommendationsScreen>
           labelColor: AppColors.primaryGreen,
           unselectedLabelColor: AppColors.getSecondaryText(context),
           indicatorColor: AppColors.primaryGreen,
-          labelStyle: GoogleFonts.poppins(
+          labelStyle: GoogleFonts.inter(
             fontWeight: FontWeight.w600,
             fontSize: 14,
           ),
-          unselectedLabelStyle: GoogleFonts.poppins(
+          unselectedLabelStyle: GoogleFonts.inter(
             fontWeight: FontWeight.normal,
             fontSize: 14,
           ),

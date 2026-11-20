@@ -160,7 +160,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         ),
         title: Text(
           'Besin Analizi',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
           ),
@@ -296,7 +296,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                       const SizedBox(width: 12),
                       Text(
                         _loadingFunnyComment ? 'Yorum hazırlanıyor...' : 'Yemeğimle Dalga Geç 😄',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
@@ -327,7 +327,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                     ? const CircularProgressIndicator(color: Colors.white)
                     : Text(
                         'Günlüğe Ekle',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
@@ -351,7 +351,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
             Expanded(
               child: Text(
                 name,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -371,7 +371,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                   const SizedBox(width: 4),
                   Text(
                     '${(confidence * 100).toInt()}%',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: _mintColor,
@@ -386,7 +386,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           const SizedBox(height: 12),
           Text(
             'Alternatif Öneriler:',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               color: Colors.black54,
               fontWeight: FontWeight.w500,
@@ -401,10 +401,10 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                 .map((alt) => Chip(
                       label: Text(
                         alt.toString(),
-                        style: GoogleFonts.poppins(fontSize: 11),
+                        style: GoogleFonts.inter(fontSize: 11),
                       ),
                       backgroundColor: Colors.grey.shade100,
-                      labelStyle: GoogleFonts.poppins(color: Colors.black87),
+                      labelStyle: GoogleFonts.inter(color: Colors.black87),
                     ))
                 .toList(),
           ),
@@ -442,7 +442,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
             child: Center(
               child: Text(
                 '$score',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: color,
@@ -457,7 +457,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               children: [
                 Text(
                   'Sağlık Skoru',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.black87,
@@ -507,7 +507,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           const SizedBox(width: 16),
           Text(
             'Porsiyon: $portion',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 15,
               fontWeight: FontWeight.w500,
               color: Colors.black87,
@@ -540,7 +540,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         children: [
           Text(
             'Günlük Kalori Hedefine Etkisi',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: Colors.black87,
@@ -555,7 +555,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                   children: [
                     Text(
                       '${calories.toInt()} kcal',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: _mintColor,
@@ -564,7 +564,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Günlük hedefin %${percentage.toStringAsFixed(1)}',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         color: Colors.black54,
                       ),
@@ -643,7 +643,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               const SizedBox(width: 12),
               Text(
                 'Su Analizi',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -660,7 +660,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                   children: [
                     Text(
                       '~${waterInCups.toStringAsFixed(1)} bardak',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xFF2196F3),
@@ -669,7 +669,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Günlük hedefin %${waterPercentage.toStringAsFixed(1)}',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 13,
                         color: Colors.black54,
                       ),
@@ -677,7 +677,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Günlük su hedefi: $_targetWater bardak',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: Colors.black54,
                         fontStyle: FontStyle.italic,
@@ -709,7 +709,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
       children: [
         Text(
           'Besin Değerleri',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 20,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
@@ -772,7 +772,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               Flexible(
                 child: Text(
                   value,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
@@ -786,7 +786,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                 padding: const EdgeInsets.only(bottom: 2),
                 child: Text(
                   unit,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 10,
                     color: Colors.black54,
                     fontWeight: FontWeight.w500,
@@ -798,7 +798,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 11,
               color: Colors.black54,
               fontWeight: FontWeight.w500,
@@ -841,7 +841,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         children: [
           Text(
             'Makro Dağılımı',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 20,
               fontWeight: FontWeight.w600,
               color: Colors.black87,
@@ -861,7 +861,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                           title: '${(protein / total * 100).toStringAsFixed(0)}%',
                           color: const Color(0xFF90CAF9),
                           radius: 80,
-                          titleStyle: GoogleFonts.poppins(
+                          titleStyle: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -872,7 +872,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                           title: '${(carbs / total * 100).toStringAsFixed(0)}%',
                           color: const Color(0xFFFFCC80),
                           radius: 80,
-                          titleStyle: GoogleFonts.poppins(
+                          titleStyle: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -883,7 +883,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                           title: '${(fat / total * 100).toStringAsFixed(0)}%',
                           color: const Color(0xFFA5D6A7),
                           radius: 80,
-                          titleStyle: GoogleFonts.poppins(
+                          titleStyle: GoogleFonts.inter(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
@@ -932,7 +932,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         Expanded(
           child: Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               color: Colors.black87,
             ),
@@ -940,7 +940,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         ),
         Text(
           '${(percentage * 100).toStringAsFixed(0)}%',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 12,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
@@ -956,7 +956,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
       children: [
         Text(
           'Malzemeler',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: Colors.black87,
@@ -966,7 +966,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         if (mainIngredients.isNotEmpty) ...[
           Text(
             'Ana Malzemeler',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w500,
               color: Colors.black54,
@@ -980,10 +980,10 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                 .map((ingredient) => Chip(
                       label: Text(
                         ingredient.toString(),
-                        style: GoogleFonts.poppins(fontSize: 12),
+                        style: GoogleFonts.inter(fontSize: 12),
                       ),
                       backgroundColor: _mintColor.withOpacity(0.1),
-                      labelStyle: GoogleFonts.poppins(color: _mintColor),
+                      labelStyle: GoogleFonts.inter(color: _mintColor),
                     ))
                 .toList(),
           ),
@@ -992,7 +992,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
         if (toppingIngredients.isNotEmpty) ...[
           Text(
             'Üst Malzemeler',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w500,
               color: Colors.black54,
@@ -1006,10 +1006,10 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                 .map((ingredient) => Chip(
                       label: Text(
                         ingredient.toString(),
-                        style: GoogleFonts.poppins(fontSize: 12),
+                        style: GoogleFonts.inter(fontSize: 12),
                       ),
                       backgroundColor: Colors.grey.shade100,
-                      labelStyle: GoogleFonts.poppins(color: Colors.black87),
+                      labelStyle: GoogleFonts.inter(color: Colors.black87),
                     ))
                 .toList(),
           ),
@@ -1049,7 +1049,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               const SizedBox(width: 12),
               Text(
                 'Alerjen Uyarıları',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFFE91E63),
@@ -1065,10 +1065,10 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                 .map((allergen) => Chip(
                       label: Text(
                         allergen.toString(),
-                        style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500),
+                        style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
                       ),
                       backgroundColor: const Color(0xFFFFCDD2),
-                      labelStyle: GoogleFonts.poppins(color: const Color(0xFFE91E63)),
+                      labelStyle: GoogleFonts.inter(color: const Color(0xFFE91E63)),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     ))
                 .toList(),
@@ -1109,7 +1109,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               const SizedBox(width: 12),
               Text(
                 'Daha Sağlıklı Alternatif',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: _mintColor,
@@ -1120,7 +1120,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           const SizedBox(height: 16),
           Text(
             alternative,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: Colors.black87,
               height: 1.7,
@@ -1162,7 +1162,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
               const SizedBox(width: 12),
               Text(
                 'AI Özet Yorumu',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF1976D2),
@@ -1173,7 +1173,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           const SizedBox(height: 16),
           Text(
             summary,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 14,
               color: Colors.black87,
               height: 1.7,
@@ -1285,7 +1285,7 @@ Sadece yorumu yaz, başlık veya açıklama ekleme.''';
                 Expanded(
                   child: Text(
                     'Yemeğimle Dalga Geç',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
@@ -1309,7 +1309,7 @@ Sadece yorumu yaz, başlık veya açıklama ekleme.''';
               ),
               child: Text(
                 comment,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: Colors.black87,
@@ -1334,7 +1334,7 @@ Sadece yorumu yaz, başlık veya açıklama ekleme.''';
                 ),
                 child: Text(
                   'Tamam',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,

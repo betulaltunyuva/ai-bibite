@@ -16,7 +16,7 @@ class RecipeDetailScreen extends StatefulWidget {
 }
 
 class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   Future<void> deleteRecipe() async {
     try {
@@ -75,7 +75,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         ),
         title: Text(
           'Tarif Detayı',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
           ),
@@ -112,7 +112,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       children: [
                         Text(
                           title,
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Colors.black87,
@@ -122,7 +122,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           const SizedBox(height: 4),
                           Text(
                             formattedDate,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 12,
                               color: Colors.black54,
                             ),
@@ -140,7 +140,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             if (ingredients.isNotEmpty) ...[
               Text(
                 'Malzemeler',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -157,7 +157,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ),
                 child: Text(
                   ingredients,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.black87,
                     height: 1.6,
@@ -171,7 +171,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             if (instructions.isNotEmpty) ...[
               Text(
                 'Hazırlama Adımları',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -188,7 +188,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ),
                 child: Text(
                   instructions,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.black87,
                     height: 1.6,
@@ -202,7 +202,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             if (nutritionalValue.isNotEmpty) ...[
               Text(
                 'Besin Değeri',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -219,7 +219,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ),
                 child: Text(
                   nutritionalValue,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.black87,
                     height: 1.6,
@@ -233,7 +233,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             if (recommendations.isNotEmpty) ...[
               Text(
                 'Tavsiyeler',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black87,
@@ -250,7 +250,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ),
                 child: Text(
                   recommendations,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.black87,
                     height: 1.6,
@@ -280,7 +280,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     const SizedBox(height: 16),
                     Text(
                       'Tarif detayları bulunamadı',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 16,
                         color: Colors.grey.shade600,
                       ),
@@ -288,7 +288,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Bu tarif kaydedilirken detay bilgisi eklenmemiş.',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: Colors.grey.shade500,
                       ),
@@ -315,7 +315,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 ),
                 child: Text(
                   'Bu Tarifi Sil',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,

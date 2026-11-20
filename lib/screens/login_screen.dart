@@ -135,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               style: GoogleFonts.nunito(
                                 fontSize: 38,
                                 fontWeight: FontWeight.w600,
-                                color: const Color(0xFF2F6F3E),
+                                color: const Color(0xFFFF385C),
                                 letterSpacing: -0.5,
                               ),
                             ),
@@ -160,7 +160,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         keyboardType: TextInputType.emailAddress,
                         decoration: InputDecoration(
                           labelText: "E-posta",
-                          labelStyle: GoogleFonts.poppins(color: const Color(0xFF9E9E9E)),
+                          labelStyle: GoogleFonts.inter(color: const Color(0xFF9E9E9E)),
                           filled: true,
                           fillColor: const Color(0xFFF5F5F5),
                           border: OutlineInputBorder(
@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           contentPadding: const EdgeInsets.all(16),
                         ),
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 14,
                           color: const Color(0xFF2C2C2C),
                         ),
@@ -195,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         obscureText: _obscurePassword,
                         decoration: InputDecoration(
                           labelText: "Şifre",
-                          labelStyle: GoogleFonts.poppins(color: const Color(0xFF9E9E9E)),
+                          labelStyle: GoogleFonts.inter(color: const Color(0xFF9E9E9E)),
                           filled: true,
                           fillColor: const Color(0xFFF5F5F5),
                           border: OutlineInputBorder(
@@ -219,7 +219,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             },
                           ),
                         ),
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 14,
                           color: const Color(0xFF2C2C2C),
                         ),
@@ -240,11 +240,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 54,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF2F6F3E),
+                          color: const Color(0xFFFF385C),
                           borderRadius: BorderRadius.circular(16),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF2F6F3E).withOpacity(0.25),
+                              color: const Color(0xFFFF385C).withOpacity(0.25),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -260,7 +260,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ? const CircularProgressIndicator(color: Colors.white)
                                   : Text(
                                       "Giriş Yap",
-                                      style: GoogleFonts.poppins(
+                                      style: GoogleFonts.inter(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w600,
                                         color: Colors.white,
@@ -281,9 +281,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           },
                           child: Text(
                             "Şifremi Unuttum",
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 14,
-                              color: const Color(0xFF2F6F3E).withOpacity(0.8),
+                              color: const Color(0xFFFF385C).withOpacity(0.8),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -301,9 +301,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: Text(
                           "Hesabın yok mu? Kaydol",
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 14,
-                            color: const Color(0xFF2F6F3E).withOpacity(0.8),
+                            color: const Color(0xFFFF385C).withOpacity(0.8),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -334,7 +334,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.eco,
                 size: 120,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),
@@ -347,7 +347,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.agriculture,
                 size: 100,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),
@@ -360,7 +360,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.restaurant,
                 size: 140,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),
@@ -373,7 +373,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.spa,
                 size: 110,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),
@@ -386,7 +386,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.local_dining,
                 size: 80,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),
@@ -398,7 +398,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Icon(
                 Icons.breakfast_dining,
                 size: 90,
-                color: const Color(0xFF2F6F3E),
+                color: const Color(0xFFFF385C),
               ),
             ),
           ),

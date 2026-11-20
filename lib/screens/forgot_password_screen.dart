@@ -17,7 +17,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final AuthService _authService = AuthService();
   bool loading = false;
 
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   final Color _textGrey = const Color(0xFF9E9E9E);
 
@@ -123,7 +123,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   // Başlık
                   Text(
                     "Şifremi Unuttum",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: AppColors.getPrimaryText(context),
@@ -134,7 +134,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   // Açıklama
                   Text(
                     "Şifrenizi sıfırlamak için e-posta adresinize onay kodu göndereceğiz",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getSecondaryText(context),
                     ),
@@ -148,7 +148,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: "E-posta",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -163,7 +163,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -204,7 +204,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : Text(
                                   "Onay Kodu Gönder",
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,

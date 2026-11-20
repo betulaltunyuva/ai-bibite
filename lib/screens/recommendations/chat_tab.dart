@@ -19,14 +19,14 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   final RecipeService _recipeService = RecipeService();
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final supabase = Supabase.instance.client;
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
 
   List<Map<String, String>> _messages = [];
   bool _loading = false;
   bool _loadingMessages = false;
   Map<String, dynamic>? _profileData;
-  String? _lastRecipeResponse;
+  final Set<int> _savedRecipeIndexes = {}; // Kaydedilen tarif mesajlarının indeksleri
 
   @override
   void initState() {
@@ -181,7 +181,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         // UI listesini temizle
         setState(() {
           _messages = [];
-          _lastRecipeResponse = null;
+          _savedRecipeIndexes.clear();
         });
 
         ScaffoldMessenger.of(context).showSnackBar(
@@ -236,7 +236,6 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         // 3. Mesajı ekranda göster
         setState(() {
           _messages.add({"role": "ai", "text": response});
-          _lastRecipeResponse = response;
           _loading = false;
         });
 
@@ -257,6 +256,78 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         await saveChatMessage('assistant', errorMessage);
       }
     }
+  }
+
+  /// Yanıt gerçekten bir yemek tarifi mi? (Malzeme + hazırlanış bölümleri aranır.)
+  bool _looksLikeRecipe(String text) {
+    final t = text.toLowerCase().replaceAll('ı', 'i');
+    final hasIngredients = t.contains('malzeme');
+    final hasSteps = t.contains('hazirlan') ||
+        t.contains('yapilis') ||
+        t.contains('yapim') ||
+        t.contains('adim') ||
+        RegExp(r'^\s*1[\.\)]\s', multiLine: true).hasMatch(t);
+    return hasIngredients && hasSteps;
+  }
+
+  Widget _buildSaveRecipeCard(int index, String recipeText) {
+    final saved = _savedRecipeIndexes.contains(index);
+    return Container(
+      margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _mintColor.withOpacity(0.4)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              saved ? 'Tarif kaydedildi' : 'Tarifi kaydetmek ister misiniz?',
+              style: GoogleFonts.inter(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          saved
+              ? Icon(Icons.check_circle, color: _mintColor)
+              : ElevatedButton(
+                  onPressed: () async {
+                    final success = await saveRecipe('AI Tarif Önerisi', recipeText, '');
+                    if (!mounted) return;
+                    if (success) setState(() => _savedRecipeIndexes.add(index));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(success
+                            ? 'Tarif kaydedildi!'
+                            : 'Tarif kaydedilemedi. Lütfen tekrar deneyin.'),
+                        backgroundColor: success ? _mintColor : Colors.red,
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _mintColor,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: Text(
+                    'Kaydet',
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+        ],
+      ),
+    );
   }
 
   Future<bool> saveRecipe(String title, String ingredients, String instructions) async {
@@ -383,7 +454,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         Flexible(
           child: RichText(
             text: TextSpan(
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 14,
                 color: Colors.black87,
                 height: 1.5,
@@ -501,20 +572,20 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                         builder: (context) => AlertDialog(
                           title: Text(
                             'Sohbeti Sil',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           content: Text(
                             'Tüm sohbet geçmişini silmek istediğinize emin misiniz?',
-                            style: GoogleFonts.poppins(),
+                            style: GoogleFonts.inter(),
                           ),
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.pop(context, false),
                               child: Text(
                                 'İptal',
-                                style: GoogleFonts.poppins(),
+                                style: GoogleFonts.inter(),
                               ),
                             ),
                             TextButton(
@@ -524,7 +595,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                               ),
                               child: Text(
                                 'Sil',
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.inter(
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -540,7 +611,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                     icon: Icon(Icons.delete_outline, color: Colors.red.shade600, size: 20),
                     label: Text(
                       'Sohbeti Sil',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: Colors.red.shade600,
                         fontWeight: FontWeight.w600,
@@ -555,13 +626,13 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                 ? const Center(child: CircularProgressIndicator())
                 : ListView.builder(
                     padding: const EdgeInsets.all(16),
-                    itemCount: _messages.length + (_lastRecipeResponse != null ? 1 : 0),
+                    itemCount: _messages.length,
                     itemBuilder: (context, index) {
                       if (index < _messages.length) {
                         final msg = _messages[index];
                         final isUser = msg["role"] == "user";
 
-                        return Align(
+                        final bubble = Align(
                           alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
                           child: Container(
                             padding: const EdgeInsets.all(16),
@@ -583,7 +654,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                             child: isUser
                                 ? Text(
                                     msg["text"] ?? '',
-                                    style: GoogleFonts.poppins(
+                                    style: GoogleFonts.inter(
                                       fontSize: 14,
                                       color: Colors.white,
                                       height: 1.5,
@@ -592,78 +663,15 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                                 : _buildAIMessage(msg["text"] ?? ''),
                           ),
                         );
-                      } else {
-                        // Kaydet butonu
-                        return Container(
-                          margin: const EdgeInsets.all(16),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: _mintColor, width: 2),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                'Bu tarifi kaydetmek ister misin?',
-                                style: GoogleFonts.poppins(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                              const SizedBox(height: 12),
-                              SizedBox(
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  onPressed: () async {
-                                    if (_lastRecipeResponse != null && _lastRecipeResponse!.isNotEmpty) {
-                                      final success = await saveRecipe(
-                                        'AI Tarif Önerisi',
-                                        _lastRecipeResponse!,
-                                        '', // Hazırlama adımları boş bırakılıyor
-                                      );
-                                      if (mounted) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text(success 
-                                              ? 'Tarif kaydedildi!' 
-                                              : 'Tarif kaydedilemedi. Lütfen tekrar deneyin.'),
-                                            backgroundColor: success ? _mintColor : Colors.red,
-                                          ),
-                                        );
-                                      }
-                                    } else {
-                                      if (mounted) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          const SnackBar(
-                                            content: Text('Kaydedilecek tarif bulunamadı.'),
-                                            backgroundColor: Colors.orange,
-                                          ),
-                                        );
-                                      }
-                                    }
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: _mintColor,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                  ),
-                                  child: Text(
-                                    'Kaydet',
-                                    style: GoogleFonts.poppins(
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                        if (isUser || !_looksLikeRecipe(msg["text"] ?? '')) {
+                          return bubble;
+                        }
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [bubble, _buildSaveRecipeCard(index, msg["text"] ?? '')],
                         );
                       }
+                      return const SizedBox.shrink();
                     },
                   ),
           ),
@@ -699,7 +707,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                       ),
                       contentPadding: const EdgeInsets.all(16),
                     ),
-                    style: GoogleFonts.poppins(fontSize: 14),
+                    style: GoogleFonts.inter(fontSize: 14),
                     onSubmitted: (_) => _sendMessage(),
                   ),
                 ),

@@ -220,7 +220,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               const SizedBox(width: 12),
               Text(
                 'Günlük su hedefine ulaştın!',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -784,7 +784,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               children: [
                 Text(
                   'AI BiBite',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: AppColors.getPrimaryText(context),
@@ -792,7 +792,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 ),
                 Text(
                   'Sağlıklı Yaşam Asistanın',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: AppColors.getSecondaryText(context),
                   ),
@@ -841,7 +841,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               children: [
                 Text(
                   greetingTitle,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 18,
                     fontWeight: FontWeight.w600,
                     color: AppColors.getPrimaryText(context),
@@ -864,7 +864,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                           const SizedBox(width: 8),
                           Text(
                             'Mesaj hazırlanıyor...',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 14,
                               color: AppColors.getSecondaryText(context),
                             ),
@@ -873,7 +873,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                       )
                     : Text(
                         _greetingMessage,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 14,
                           color: AppColors.getSecondaryText(context),
                         ),
@@ -908,7 +908,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 const SizedBox(width: 12),
                 Text(
                   'Kişiselleştirilmiş öneriler hazırlanıyor...',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: AppColors.getSecondaryText(context),
                   ),
@@ -935,7 +935,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                     const SizedBox(width: 12),
                     Text(
                       'Günlük Öneriler',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: AppColors.getPrimaryText(context),
@@ -966,7 +966,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                         Expanded(
                           child: Text(
                             suggestion,
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                               color: AppColors.getPrimaryText(context),
@@ -1002,7 +1002,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             children: [
               Text(
                 'Günlük Kalori',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
@@ -1016,7 +1016,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 ),
                 child: Text(
                   '${(_dailyCalories / _targetCalories * 100).toInt()}%',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
@@ -1031,7 +1031,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             children: [
               Text(
                 '$_dailyCalories',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 48,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -1042,7 +1042,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
                   '/ $_targetCalories kcal',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     color: Colors.white.withOpacity(0.9),
                   ),
@@ -1066,7 +1066,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             remaining > 0 
                 ? '$remaining kcal kaldı'
                 : 'Hedef aşıldı! 🎉',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 13,
               color: Colors.white.withOpacity(0.95),
             ),
@@ -1074,7 +1074,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
           const SizedBox(height: 4),
           Text(
             '* Kalori değerleri tahminidir',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 11,
               color: Colors.white.withOpacity(0.8),
               fontStyle: FontStyle.italic,
@@ -1157,7 +1157,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
           const SizedBox(height: 14),
           Text(
             '$value$unit',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 22,
               fontWeight: FontWeight.bold,
               color: AppColors.getPrimaryText(context),
@@ -1166,7 +1166,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
           const SizedBox(height: 6),
           Text(
             label,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               color: AppColors.getSecondaryText(context),
             ),
@@ -1183,7 +1183,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
       children: [
         Text(
           'Yemek Ekle',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.w600,
             color: AppColors.getPrimaryText(context),
@@ -1277,7 +1277,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               const SizedBox(height: 12),
               Text(
                 label,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: AppColors.getPrimaryText(context),
@@ -1324,7 +1324,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                       const SizedBox(width: 12),
                       Text(
                         'Su Takibi',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
                           color: AppColors.getPrimaryText(context),
@@ -1334,7 +1334,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                   ),
                   Text(
                     '$_waterCount / $_targetWater',
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: AppColors.waterFilled,
@@ -1525,7 +1525,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             const SizedBox(height: 4),
             Text(
               label,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 10,
                 color: isActive ? AppColors.navActive : AppColors.navInactive,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,

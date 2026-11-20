@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -145,23 +146,8 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'AI BiBite',
-      theme: ThemeData(
-        primarySwatch: Colors.teal,
-        primaryColor: const Color(0xFF2F6F3E),
-        brightness: Brightness.light,
-        scaffoldBackgroundColor: const Color(0xFFF6FBF8),
-        cardColor: Colors.white,
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        primarySwatch: Colors.teal,
-        primaryColor: const Color(0xFF2F6F3E),
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF1A1F1C),
-        cardColor: const Color(0xFF2A2F2C),
-        dividerColor: const Color(0xFF3A3F3C),
-        useMaterial3: true,
-      ),
+      theme: _buildTheme(Brightness.light),
+      darkTheme: _buildTheme(Brightness.dark),
       themeMode: _themeService.themeMode,
       home: const LoginScreen(),
       routes: {
@@ -174,4 +160,74 @@ class _MyAppState extends State<MyApp> {
       },
     );
   }
+}
+
+/// Airbnb tarzı tema: beyaz zemin, mercan vurgu, yuvarlak köşeler.
+ThemeData _buildTheme(Brightness brightness) {
+  final isDark = brightness == Brightness.dark;
+  const coral = Color(0xFFFF385C);
+  final bg = isDark ? const Color(0xFF121212) : Colors.white;
+  final surface = isDark ? const Color(0xFF1E1E1E) : Colors.white;
+  final text = isDark ? const Color(0xFFF5F5F5) : const Color(0xFF222222);
+  final border = isDark ? const Color(0xFF2E2E2E) : const Color(0xFFEBEBEB);
+
+  final base = ThemeData(
+    useMaterial3: true,
+    brightness: brightness,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: coral,
+      brightness: brightness,
+      primary: coral,
+      surface: surface,
+    ),
+  );
+
+  return base.copyWith(
+    primaryColor: coral,
+    scaffoldBackgroundColor: bg,
+    cardColor: surface,
+    dividerColor: border,
+    textTheme: GoogleFonts.interTextTheme(base.textTheme).apply(
+      bodyColor: text,
+      displayColor: text,
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: bg,
+      foregroundColor: text,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      centerTitle: true,
+      titleTextStyle: GoogleFonts.inter(
+        color: text,
+        fontSize: 17,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: coral,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: text,
+        side: BorderSide(color: text),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 15),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+    ),
+  );
 }

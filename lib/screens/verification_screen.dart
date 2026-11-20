@@ -33,7 +33,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
   bool loading = false;
   bool resending = false;
 
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   final Color _textGrey = const Color(0xFF9E9E9E);
 
@@ -254,7 +254,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 // Başlık
                 Text(
                   "Doğrulama Kodu",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: AppColors.getPrimaryText(context),
@@ -265,7 +265,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 // Açıklama
                 Text(
                   "E-posta adresinize gönderilen 6 haneli kodu giriniz",
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: AppColors.getSecondaryText(context),
                   ),
@@ -276,7 +276,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 // E-posta adresi
                 Text(
                   widget.email,
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.primaryGreen,
@@ -297,7 +297,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         textAlign: TextAlign.center,
                         keyboardType: TextInputType.number,
                         maxLength: 1,
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: AppColors.getPrimaryText(context),
@@ -353,7 +353,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                             ? const CircularProgressIndicator(color: Colors.white)
                             : Text(
                                 "Doğrula",
-                                style: GoogleFonts.poppins(
+                                style: GoogleFonts.inter(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                   color: Colors.white,
@@ -376,7 +376,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                         )
                       : Text(
                           "Kodu tekrar gönder",
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.primaryGreen,

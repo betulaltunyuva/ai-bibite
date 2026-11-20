@@ -6,7 +6,7 @@ import '../theme/app_colors.dart';
 class SupportScreen extends StatelessWidget {
   const SupportScreen({super.key});
 
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   Future<void> _launchEmail() async {
     final Uri emailUri = Uri(
@@ -42,7 +42,7 @@ class SupportScreen extends StatelessWidget {
         ),
         title: Text(
           'Yardım ve Destek',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -71,7 +71,7 @@ class SupportScreen extends StatelessWidget {
                       children: [
                         Text(
                           'Size Nasıl Yardımcı Olabiliriz?',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: AppColors.getPrimaryText(context),
@@ -80,7 +80,7 @@ class SupportScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           'Sorularınız için bizimle iletişime geçin',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 12,
                             color: AppColors.getSecondaryText(context),
                           ),
@@ -181,7 +181,7 @@ class SupportScreen extends StatelessWidget {
                         backgroundColor: AppColors.getCardBackground(context),
                         title: Text(
                           'Kullanım Kılavuzu',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontWeight: FontWeight.bold,
                             color: AppColors.getPrimaryText(context),
                           ),
@@ -222,7 +222,7 @@ class SupportScreen extends StatelessWidget {
                             onPressed: () => Navigator.pop(context),
                             child: Text(
                               'Tamam',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.inter(
                                 color: AppColors.primaryGreen,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -246,14 +246,14 @@ class SupportScreen extends StatelessWidget {
                         backgroundColor: AppColors.getCardBackground(context),
                         title: Text(
                           'Video Eğitimler',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontWeight: FontWeight.bold,
                             color: AppColors.getPrimaryText(context),
                           ),
                         ),
                         content: Text(
                           'Video eğitimler yakında YouTube kanalımızda yayınlanacaktır. Güncellemeler için bizi takip edin!',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             color: AppColors.getSecondaryText(context),
                           ),
                         ),
@@ -262,7 +262,7 @@ class SupportScreen extends StatelessWidget {
                             onPressed: () => Navigator.pop(context),
                             child: Text(
                               'Tamam',
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.inter(
                                 color: AppColors.primaryGreen,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -316,7 +316,7 @@ class SupportScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Text(
               title,
-              style: GoogleFonts.poppins(
+              style: GoogleFonts.inter(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.getPrimaryText(context),
@@ -340,7 +340,7 @@ class SupportScreen extends StatelessWidget {
       leading: Icon(Icons.help_outline, color: AppColors.primaryGreen),
       title: Text(
         question,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: AppColors.getPrimaryText(context),
@@ -349,7 +349,7 @@ class SupportScreen extends StatelessWidget {
       children: [
         Text(
           answer,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 13,
             color: AppColors.getSecondaryText(context),
             height: 1.5,
@@ -370,7 +370,7 @@ class SupportScreen extends StatelessWidget {
       leading: Icon(icon, color: AppColors.primaryGreen),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: AppColors.getPrimaryText(context),
@@ -378,7 +378,7 @@ class SupportScreen extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 12,
           color: AppColors.getSecondaryText(context),
         ),
@@ -399,7 +399,7 @@ class SupportScreen extends StatelessWidget {
       leading: Icon(icon, color: AppColors.primaryGreen),
       title: Text(
         title,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w600,
           color: AppColors.getPrimaryText(context),
@@ -407,7 +407,7 @@ class SupportScreen extends StatelessWidget {
       ),
       subtitle: Text(
         subtitle,
-        style: GoogleFonts.poppins(
+        style: GoogleFonts.inter(
           fontSize: 12,
           color: AppColors.getSecondaryText(context),
         ),
@@ -432,7 +432,7 @@ class SupportScreen extends StatelessWidget {
       children: [
         Text(
           title,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 15,
             fontWeight: FontWeight.bold,
             color: AppColors.primaryGreen,
@@ -441,7 +441,7 @@ class SupportScreen extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           content,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 13,
             color: AppColors.getSecondaryText(context),
             height: 1.5,

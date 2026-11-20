@@ -76,19 +76,19 @@ class WeeklyMacroChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E7D32).withOpacity(0.1),
+                  color: const Color(0xFFFF385C).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.pie_chart,
-                  color: Color(0xFF2E7D32),
+                  color: Color(0xFFFF385C),
                   size: 24,
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 'Haftalık Makro Besinler',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -123,7 +123,7 @@ class WeeklyMacroChart extends StatelessWidget {
                         'Protein: ${protein.toStringAsFixed(1)}g\n'
                         'Karbonhidrat: ${carbohydrate.toStringAsFixed(1)}g\n'
                         'Yağ: ${fat.toStringAsFixed(1)}g',
-                        GoogleFonts.poppins(
+                        GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
@@ -151,7 +151,7 @@ class WeeklyMacroChart extends StatelessWidget {
                             padding: const EdgeInsets.only(top: 8),
                             child: Text(
                               _formatDate(date),
-                              style: GoogleFonts.poppins(
+                              style: GoogleFonts.inter(
                                 fontSize: 10,
                                 color: Colors.grey.shade600,
                                 fontWeight: FontWeight.w500,
@@ -173,7 +173,7 @@ class WeeklyMacroChart extends StatelessWidget {
                         if (value % 50 == 0 || value == maxValue) {
                           return Text(
                             value.toInt().toString(),
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 10,
                               color: Colors.grey.shade600,
                               fontWeight: FontWeight.w500,
@@ -284,7 +284,7 @@ class WeeklyMacroChart extends StatelessWidget {
         const SizedBox(width: 6),
         Text(
           label,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 12,
             color: Colors.grey.shade700,
             fontWeight: FontWeight.w500,
@@ -318,19 +318,19 @@ class WeeklyMacroChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2E7D32).withOpacity(0.1),
+                  color: const Color(0xFFFF385C).withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
                   Icons.pie_chart,
-                  color: Color(0xFF2E7D32),
+                  color: Color(0xFFFF385C),
                   size: 24,
                 ),
               ),
               const SizedBox(width: 12),
               Text(
                 'Haftalık Makro Besinler',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -350,7 +350,7 @@ class WeeklyMacroChart extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Henüz veri yok',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 14,
                     color: Colors.grey.shade500,
                   ),
@@ -358,7 +358,7 @@ class WeeklyMacroChart extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   'Yemek kaydettikçe grafik burada görünecek',
-                  style: GoogleFonts.poppins(
+                  style: GoogleFonts.inter(
                     fontSize: 12,
                     color: Colors.grey.shade400,
                   ),

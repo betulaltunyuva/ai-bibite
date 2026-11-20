@@ -14,7 +14,7 @@ class AnalysisTab extends StatefulWidget {
 class _AnalysisTabState extends State<AnalysisTab> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   Map<String, dynamic>? _profileData;
   bool _loading = true;
   int _waterCount = 0; // Bugün içilen su miktarı (bardak)
@@ -180,7 +180,7 @@ class _AnalysisTabState extends State<AnalysisTab> {
                       children: [
                         Text(
                           'Profil Analizi',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Colors.black87,
@@ -189,7 +189,7 @@ class _AnalysisTabState extends State<AnalysisTab> {
                         const SizedBox(height: 4),
                         Text(
                           'Kişiselleştirilmiş öneriler',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 12,
                             color: Colors.black54,
                           ),
@@ -304,7 +304,7 @@ class _AnalysisTabState extends State<AnalysisTab> {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.black87,
@@ -313,7 +313,7 @@ class _AnalysisTabState extends State<AnalysisTab> {
                     const SizedBox(height: 4),
                     Text(
                       value,
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: color,
@@ -327,7 +327,7 @@ class _AnalysisTabState extends State<AnalysisTab> {
           const SizedBox(height: 16),
           Text(
             description,
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 13,
               color: Colors.black54,
               height: 1.5,

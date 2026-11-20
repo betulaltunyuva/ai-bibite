@@ -19,7 +19,7 @@ class StatisticsScreen extends StatefulWidget {
 class _StatisticsScreenState extends State<StatisticsScreen> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   // Haftalık veriler
   List<Map<String, dynamic>> _weeklyCalorieData = [];
@@ -198,7 +198,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
         ),
         title: Text(
           'İstatistik',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
             fontSize: 20,
@@ -219,7 +219,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       body: _loading
           ? const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2E7D32)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFF385C)),
               ),
             )
           : RefreshIndicator(
@@ -290,7 +290,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
               const SizedBox(width: 12),
               Text(
                 'Bilgi',
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: Colors.black87,
@@ -304,7 +304,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
             '• Kalori grafiğinde yeşil çubuklar günlük hedefi gösterir.\n'
             '• Makro grafiğinde protein (pembe), karbonhidrat (sarı) ve yağ (mavi) gösterilir.\n'
             '• Veriler yemek kayıtlarınızdan otomatik olarak hesaplanır.',
-            style: GoogleFonts.poppins(
+            style: GoogleFonts.inter(
               fontSize: 12,
               color: Colors.grey.shade600,
               height: 1.6,

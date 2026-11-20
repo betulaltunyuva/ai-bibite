@@ -24,7 +24,7 @@ class _KvkkPageState extends State<KvkkPage> {
   final supabase = Supabase.instance.client;
   bool loading = false;
   bool kvkkAccepted = false;
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
 
   Future<void> acceptKvkk() async {
     if (!kvkkAccepted) return;
@@ -129,7 +129,7 @@ class _KvkkPageState extends State<KvkkPage> {
       children: [
         Text(
           title,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
@@ -138,7 +138,7 @@ class _KvkkPageState extends State<KvkkPage> {
         const SizedBox(height: 12),
         Text(
           content,
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             fontSize: 14,
             height: 1.6,
             color: Colors.black87,
@@ -162,7 +162,7 @@ class _KvkkPageState extends State<KvkkPage> {
         ),
         title: Text(
           'KVKK Aydınlatma Metni',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: Colors.black87,
             fontWeight: FontWeight.w600,
           ),
@@ -212,7 +212,7 @@ class _KvkkPageState extends State<KvkkPage> {
                         Expanded(
                           child: Text(
                             'Kişisel Verilerin Korunması',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                               color: _mintColor,
@@ -364,7 +364,7 @@ class _KvkkPageState extends State<KvkkPage> {
                       Expanded(
                         child: Text(
                           'KVKK Aydınlatma Metnini okudum, anladım ve kabul ediyorum.',
-                          style: GoogleFonts.poppins(
+                          style: GoogleFonts.inter(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
                             color: Colors.black87,
@@ -392,7 +392,7 @@ class _KvkkPageState extends State<KvkkPage> {
                         ? const CircularProgressIndicator(color: Colors.white)
                         : Text(
                             'Kabul Et ve Devam Et',
-                            style: GoogleFonts.poppins(
+                            style: GoogleFonts.inter(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
                               color: Colors.white,

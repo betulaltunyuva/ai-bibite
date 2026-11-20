@@ -3,24 +3,24 @@ import 'package:flutter/material.dart';
 /// Öğünler ekranı için pastel renk teması
 class MealsTheme {
   // Arka plan renkleri
-  static const Color background = Color(0xFFF7F8FC);
+  static const Color background = Color(0xFFFFFFFF);
   static const Color cardSurface = Color(0xFFFFFFFF);
-  static const Color cardBorder = Color(0xFFE8EAF2);
+  static const Color cardBorder = Color(0xFFEBEBEB);
   
   // Metin renkleri
-  static const Color titleText = Color(0xFF1F2430);
-  static const Color descriptionText = Color(0xFF6B7280);
+  static const Color titleText = Color(0xFF222222);
+  static const Color descriptionText = Color(0xFF717171);
   
   // Input renkleri
-  static const Color inputBackground = Color(0xFFF3F4F6);
+  static const Color inputBackground = Color(0xFFF7F7F7);
   
   // Primary renkler
-  static const Color primary = Color(0xFF2F6F5B);
-  static const Color primaryHover = Color(0xFF2A6452);
+  static const Color primary = Color(0xFFFF385C);
+  static const Color primaryHover = Color(0xFFE31C5F);
   
   // Secondary renkler
-  static const Color secondaryBorder = Color(0xFFBFD8CF);
-  static const Color secondaryText = Color(0xFF2F6F5B);
+  static const Color secondaryBorder = Color(0xFF222222);
+  static const Color secondaryText = Color(0xFF222222);
   
   // Öğün aksan renkleri (pastel)
   static const Color accentMorning = Color(0xFFFFE8B6); // Pastel sarı
@@ -28,9 +28,9 @@ class MealsTheme {
   static const Color accentDinner = Color(0xFFE6E1FF);  // Pastel lavanta
   
   // Banner renkleri (pastel mint)
-  static const Color bannerBackground = Color(0xFFEAF7F1);
-  static const Color bannerBorder = Color(0xFFCFEBDD);
-  static const Color bannerIcon = Color(0xFF2F6F5B);
+  static const Color bannerBackground = Color(0xFFF7F7F7);
+  static const Color bannerBorder = Color(0xFFEBEBEB);
+  static const Color bannerIcon = Color(0xFF717171);
   
   // Gölge
   static BoxShadow get softShadow => BoxShadow(

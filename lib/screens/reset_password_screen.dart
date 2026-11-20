@@ -25,7 +25,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
 
-  final Color _mintColor = const Color(0xFF2E7D32);
+  final Color _mintColor = const Color(0xFFFF385C);
   final Color _softGrey = const Color(0xFFF2F2F2);
   final Color _textGrey = const Color(0xFF9E9E9E);
 
@@ -149,7 +149,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   // Başlık
                   Text(
                     "Yeni Şifre Belirle",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
                       color: AppColors.getPrimaryText(context),
@@ -160,7 +160,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   // Açıklama
                   Text(
                     "Yeni şifrenizi belirleyin",
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getSecondaryText(context),
                     ),
@@ -174,7 +174,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
                       labelText: "Yeni Şifre",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -200,7 +200,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         },
                       ),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -216,7 +216,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     obscureText: _obscureConfirmPassword,
                     decoration: InputDecoration(
                       labelText: "Şifre Tekrar",
-                      labelStyle: GoogleFonts.poppins(color: AppColors.getSecondaryText(context)),
+                      labelStyle: GoogleFonts.inter(color: AppColors.getSecondaryText(context)),
                       filled: true,
                       fillColor: Theme.of(context).brightness == Brightness.dark 
                           ? AppColors.getCardBackground(context)
@@ -242,7 +242,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         },
                       ),
                     ),
-                    style: GoogleFonts.poppins(
+                    style: GoogleFonts.inter(
                       fontSize: 14,
                       color: AppColors.getPrimaryText(context),
                     ),
@@ -283,7 +283,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : Text(
                                   "Onayla",
-                                  style: GoogleFonts.poppins(
+                                  style: GoogleFonts.inter(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,

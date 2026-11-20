@@ -18,7 +18,7 @@ class DataSecurityScreen extends StatelessWidget {
         ),
         title: Text(
           'Veri Güvenliği',
-          style: GoogleFonts.poppins(
+          style: GoogleFonts.inter(
             color: AppColors.getPrimaryText(context),
             fontWeight: FontWeight.w600,
           ),
@@ -55,7 +55,7 @@ class DataSecurityScreen extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'Verileriniz Güvende',
-                      style: GoogleFonts.poppins(
+                      style: GoogleFonts.inter(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
                         color: AppColors.getPrimaryText(context),
@@ -106,7 +106,7 @@ class DataSecurityScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         'Verileriniz GDPR ve KVKK uyumlu olarak işlenmektedir.',
-                        style: GoogleFonts.poppins(
+                        style: GoogleFonts.inter(
                           fontSize: 13,
                           color: AppColors.getPrimaryText(context),
                           height: 1.4,
@@ -142,7 +142,7 @@ class DataSecurityScreen extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: AppColors.getPrimaryText(context),
@@ -151,7 +151,7 @@ class DataSecurityScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 description,
-                style: GoogleFonts.poppins(
+                style: GoogleFonts.inter(
                   fontSize: 13,
                   color: AppColors.getSecondaryText(context),
                   height: 1.5,
