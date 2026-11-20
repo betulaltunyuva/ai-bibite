@@ -20,21 +20,33 @@ class _RecommendationsScreenState extends State<RecommendationsScreen>
   // Widget'ları sabit tutmak için - state korunması için
   late final List<Widget> _tabViews;
 
+  // Öneriler sekmesi (index 1) ilk kez seçilene kadar oluşturulmaz;
+  // böylece ekran açılırken Gemini'ye gereksiz istek gitmez.
+  bool _recommendationsVisited = false;
+
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 3, vsync: this, initialIndex: 0);
+    _tabController.addListener(_onTabChanged);
     
     // Widget'ları bir kez oluştur ve sabit tut - state korunması için
     _tabViews = [
-      const RecommendationsTab(),
       const ChatTab(key: ValueKey('chat_tab')), // Key ile state korunması
+      const RecommendationsTab(),
       const AnalysisTab(),
     ];
   }
 
+  void _onTabChanged() {
+    if (!_recommendationsVisited && _tabController.index == 1) {
+      setState(() => _recommendationsVisited = true);
+    }
+  }
+
   @override
   void dispose() {
+    _tabController.removeListener(_onTabChanged);
     _tabController.dispose();
     super.dispose();
   }
@@ -72,8 +84,8 @@ class _RecommendationsScreenState extends State<RecommendationsScreen>
             fontSize: 14,
           ),
           tabs: const [
-            Tab(text: 'Öneriler'),
             Tab(text: 'Sohbet'),
+            Tab(text: 'Öneriler'),
             Tab(text: 'Analiz'),
           ],
         ),
@@ -81,7 +93,12 @@ class _RecommendationsScreenState extends State<RecommendationsScreen>
       body: TabBarView(
         controller: _tabController,
         physics: const NeverScrollableScrollPhysics(), // Swipe'ı devre dışı bırak, sadece tab ile geçiş
-        children: _tabViews, // Sabit widget listesi - state korunması için
+        children: [
+          _tabViews[0],
+          // Tıklanmadan önce RecommendationsTab oluşturulmaz
+          _recommendationsVisited ? _tabViews[1] : const SizedBox.shrink(),
+          _tabViews[2],
+        ], // Sabit widget örnekleri - state korunması için
       ),
     );
   }
