@@ -106,8 +106,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(25),
                       child: Image.asset(
-                        'lib/assets/images/logo.png',
-                        fit: BoxFit.cover,
+                        'lib/assets/images/logo_cropped.png',
+                        fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
                           return Icon(
                             Icons.restaurant_menu,

@@ -25,6 +25,7 @@ dependencies:
   url_launcher: ^6.2.5
   firebase_messaging: ^16.0.4
   flutter_local_notifications: ^17.0.0
+  mobile_scanner: ^7.5.0
 
 dev_dependencies:
   flutter_test:
@@ -45,7 +46,7 @@ flutter_launcher_icons:
   image_path: "lib/assets/images/logo.png"
   min_sdk_android: 21
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: "lib/assets/images/logo.png"
+  adaptive_icon_foreground: "lib/assets/images/logo_padded.png"
 
 flutter_native_splash:
   color: "#FFFFFF"
@@ -56,3 +57,8 @@ flutter_native_splash:
   color_dark: "#FFFFFF"
   android_gravity: center
   ios_content_mode: scaleAspectFit
+  android_12:
+    image: "lib/assets/images/logo_padded.png"
+    color: "#FFFFFF"
+    image_dark: "lib/assets/images/logo_padded.png"
+    color_dark: "#FFFFFF"

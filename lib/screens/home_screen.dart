@@ -14,6 +14,7 @@ import '../services/ai_daily_cache.dart';
 import '../theme/app_colors.dart';
 import 'food_analyzing_screen.dart';
 import 'manual_food_entry_screen.dart';
+import 'barcode_scanner_screen.dart';
 import 'meals_history_screen.dart';
 import 'profile_view_screen.dart';
 import 'recommendations/recommendations_screen.dart';
@@ -765,8 +766,8 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.asset(
-                'lib/assets/images/logo.png',
-                fit: BoxFit.cover,
+                'lib/assets/images/logo_cropped.png',
+                fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Icon(
                     Icons.restaurant_menu,
@@ -1219,14 +1220,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               'Barkod Tara',
               Icons.qr_code_scanner,
               AppColors.accentBarcode,
-              () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: const Text('Barkod tarama özelliği şu anda kullanılamıyor.'),
-                    backgroundColor: AppColors.primaryGreen,
-                  ),
-                );
-              },
+              _scanBarcode,
               context,
             ),
             _buildActionButton(
@@ -1694,6 +1688,14 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
     }
   }
 
+
+  // Barkod Tara
+  void _scanBarcode() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const BarcodeScannerScreen()),
+    ).then((_) => _refreshData());
+  }
 
   // Manuel Ekle
   void _manualEntry() {
