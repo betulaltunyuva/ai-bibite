@@ -4,7 +4,7 @@ const GEMINI_URL =
   'https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent';
 const MAX_BODY_BYTES = 10 * 1024 * 1024;
 const DAILY_LIMIT = 50;
-const RETRY_STATUSES = [429, 500, 503];
+const RETRY_STATUSES = [500, 503];
 const RETRY_DELAYS_MS = [1000, 2000];
 
 const corsHeaders = {

@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/supabase_helper.dart';
 import '../../services/chat_service.dart';
+import '../../services/ai_daily_cache.dart';
 import '../../services/nutrition_calculator_service.dart';
 
 class RecommendationsTab extends StatefulWidget {
@@ -17,6 +19,7 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
   final supabase = Supabase.instance.client;
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final ChatService _chatService = ChatService();
+  final AiDailyCache _aiCache = AiDailyCache();
 
   Map<String, dynamic>? _profileData;
   List<Map<String, dynamic>> _recommendations = [];
@@ -29,7 +32,8 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
     _loadProfileAndGenerateRecommendations();
   }
 
-  Future<void> _loadProfileAndGenerateRecommendations() async {
+  // [force]: true ise önbellek atlanır (kullanıcının bilinçli yenilemesi)
+  Future<void> _loadProfileAndGenerateRecommendations({bool force = false}) async {
     setState(() {
       _loading = true;
       _error = false;
@@ -67,7 +71,7 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
       });
 
       // Gemini ile öneriler üret
-      await _generateRecommendations();
+      await _generateRecommendations(force: force);
     } catch (e) {
       setState(() {
         _loading = false;
@@ -76,7 +80,7 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
     }
   }
 
-  Future<void> _generateRecommendations() async {
+  Future<void> _generateRecommendations({bool force = false}) async {
     if (_profileData == null) return;
 
     final age = NutritionCalculatorService.calculateAge(
@@ -93,35 +97,77 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
     final categories = [
       {
         'icon': Icons.local_dining,
+        'key': 'breakfast',
         'title': 'Kahvaltı Önerisi',
         'color': Colors.orange,
         'prompt': _buildBreakfastPrompt(age, weight, gender, dietType, allergies, goal),
       },
       {
         'icon': Icons.water_drop,
+        'key': 'water',
         'title': 'Su Tüketimi',
         'color': Colors.blue,
         'prompt': _buildWaterPrompt(weight, activityLevel),
       },
       {
         'icon': Icons.fitness_center,
+        'key': 'exercise',
         'title': 'Egzersiz Önerisi',
         'color': Colors.purple,
         'prompt': _buildExercisePrompt(age, activityLevel, weight, goal),
       },
       {
         'icon': Icons.nightlight,
+        'key': 'sleep',
         'title': 'Uyku Düzeni',
         'color': Colors.indigo,
         'prompt': _buildSleepPrompt(age, activityLevel),
       },
       {
         'icon': Icons.eco,
+        'key': 'vegetable',
         'title': 'Sebze Tüketimi',
         'color': Colors.green,
         'prompt': _buildVegetablePrompt(allergies, dietType, goal),
       },
     ];
+
+    const fallbackText = 'Öneri yüklenirken bir hata oluştu. Lütfen tekrar deneyin.';
+
+    List<Map<String, dynamic>> buildCards(Map<String, String>? texts) {
+      return categories.map((category) {
+        var description = texts?[category['key'] as String];
+        if (description == null || description.trim().isEmpty) {
+          description = fallbackText;
+        } else {
+          description = description.trim();
+          if (description.length > 200) {
+            description = description.substring(0, 200) + '...';
+          }
+        }
+        return {
+          'icon': category['icon'],
+          'title': category['title'],
+          'description': description,
+          'color': category['color'],
+        };
+      }).toList();
+    }
+
+    // Bugün için önbellekte öneriler varsa Gemini'yi çağırma
+    if (!force) {
+      final cached = await _aiCache.get('recommendations');
+      final cachedTexts = cached == null ? null : _parseRecommendations(cached, categories);
+      if (cachedTexts != null) {
+        if (mounted) {
+          setState(() {
+            _recommendations = buildCards(cachedTexts);
+            _loading = false;
+          });
+        }
+        return;
+      }
+    }
 
     // Önce boş kartları göster (kullanıcıya feedback için)
     if (mounted) {
@@ -136,41 +182,64 @@ class _RecommendationsTabState extends State<RecommendationsTab> {
       });
     }
 
-    // Tüm önerileri gerçekten paralel olarak yükle (Future.wait kullan)
-    final results = await Future.wait(
-      categories.map((category) async {
-        try {
-          final response = await _chatService.sendMessage(category['prompt'] as String);
-          
-          // Yanıtı temizle ve kısalt
-          String cleanedResponse = response.trim();
-          if (cleanedResponse.length > 200) {
-            cleanedResponse = cleanedResponse.substring(0, 200) + '...';
-          }
+    // 5 kategori için tek bir istek
+    final buffer = StringBuffer()
+      ..writeln('Aşağıda 5 ayrı kategori için istekler var. Her kategori için, o kategorinin isteğinde belirtilen şekilde cevap hazırla.')
+      ..writeln('Cevabını SADECE şu JSON formatında döndür, başka hiçbir açıklama yazma:')
+      ..writeln('{"breakfast": "...", "water": "...", "exercise": "...", "sleep": "...", "vegetable": "..."}')
+      ..writeln();
+    for (final category in categories) {
+      buffer
+        ..writeln('[${category['key']}]')
+        ..writeln(category['prompt'])
+        ..writeln();
+    }
 
-          return {
-            'icon': category['icon'],
-            'title': category['title'],
-            'description': cleanedResponse,
-            'color': category['color'],
-          };
-        } catch (e) {
-          // Hata durumunda varsayılan mesaj
-          return {
-            'icon': category['icon'],
-            'title': category['title'],
-            'description': 'Öneri yüklenirken bir hata oluştu. Lütfen tekrar deneyin.',
-            'color': category['color'],
-          };
-        }
-      }),
-    );
+    List<Map<String, dynamic>> results;
+    try {
+      final response = await _chatService.sendMessageOrThrow(buffer.toString());
+      final texts = _parseRecommendations(response, categories);
+      results = buildCards(texts);
+      if (texts != null) {
+        await _aiCache.set('recommendations', jsonEncode(texts));
+      }
+    } catch (e) {
+      // Hata durumunda varsayılan mesaj
+      results = buildCards(null);
+    }
 
-    // Tüm öneriler yüklendikten sonra ekranda göster
+    // Öneriler yüklendikten sonra ekranda göster
     if (mounted) {
       setState(() {
         _recommendations = results;
       });
+    }
+  }
+
+  /// Gemini cevabını (olası ```json işaretleriyle) ayrıştırır.
+  /// Parse edilemezse ya da bir alan eksik/boşsa null döner.
+  Map<String, String>? _parseRecommendations(
+    String raw,
+    List<Map<String, dynamic>> categories,
+  ) {
+    try {
+      var clean = raw.replaceAll('```json', '').replaceAll('```', '').trim();
+      final start = clean.indexOf('{');
+      final end = clean.lastIndexOf('}');
+      if (start == -1 || end <= start) return null;
+      clean = clean.substring(start, end + 1);
+      final decoded = jsonDecode(clean);
+      if (decoded is! Map) return null;
+      final result = <String, String>{};
+      for (final category in categories) {
+        final key = category['key'] as String;
+        final value = decoded[key];
+        if (value is! String || value.trim().isEmpty) return null;
+        result[key] = value.trim();
+      }
+      return result;
+    } catch (_) {
+      return null;
     }
   }
 
@@ -238,7 +307,7 @@ Maksimum 80 kelime, alerjileri dikkate al, Türkçe, sadece öneri.''';
               ),
               const SizedBox(height: 8),
               ElevatedButton(
-                onPressed: _loadProfileAndGenerateRecommendations,
+                onPressed: () => _loadProfileAndGenerateRecommendations(force: true),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _mintColor,
                 ),
@@ -256,7 +325,7 @@ Maksimum 80 kelime, alerjileri dikkate al, Türkçe, sadece öneri.''';
     return Container(
       color: Colors.grey.shade50,
       child: RefreshIndicator(
-        onRefresh: _loadProfileAndGenerateRecommendations,
+        onRefresh: () => _loadProfileAndGenerateRecommendations(force: true),
         child: ListView.builder(
           padding: const EdgeInsets.all(16),
           itemCount: _recommendations.length,

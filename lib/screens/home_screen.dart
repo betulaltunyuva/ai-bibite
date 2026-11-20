@@ -10,6 +10,7 @@ import '../services/nutritionix_service.dart';
 import '../services/supabase_helper.dart';
 import '../services/nutrition_calculator_service.dart';
 import '../services/chat_service.dart';
+import '../services/ai_daily_cache.dart';
 import '../theme/app_colors.dart';
 import 'food_analyzing_screen.dart';
 import 'manual_food_entry_screen.dart';
@@ -58,6 +59,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   final GeminiVisionService _geminiService = GeminiVisionService();
   final NutritionixService _nutritionixService = NutritionixService();
   final ChatService _chatService = ChatService();
+  final AiDailyCache _aiCache = AiDailyCache();
   bool _loading = false;
 
   // Animasyonlar
@@ -298,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   }
 
   // Profil verilerini yükle ve kalori/makro hesapla
-  Future<void> _loadProfileAndCalculate() async {
+  Future<void> _loadProfileAndCalculate({bool loadGreeting = true}) async {
     try {
       if (_userId == null) return;
 
@@ -359,8 +361,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           // Kullanıcı adını al
           _userName = profile?['name']?.toString() ?? '';
         });
-        // Karşılama mesajını yükle
-        _loadGreetingMessage();
+        // Karşılama mesajını yükle (yenilemelerde Gemini'ye gidilmez)
+        if (loadGreeting) _loadGreetingMessage();
       }
     } catch (e) {
       // Sessiz mod: hata loglanmaz
@@ -413,6 +415,19 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   Future<void> _generateGreetingFromGemini() async {
     if (_userId == null) return;
     
+    // Bugün için önbellekte mesaj varsa Gemini'yi çağırma
+    final cachedGreeting = await _aiCache.get('greeting');
+    if (cachedGreeting != null && cachedGreeting.trim().isNotEmpty) {
+      if (mounted) {
+        setState(() {
+          _greetingMessage = cachedGreeting;
+          _loadingGreeting = false;
+        });
+      }
+      return;
+    }
+    
+    if (!mounted) return;
     setState(() => _loadingGreeting = true);
     
     try {
@@ -438,7 +453,8 @@ $recentMessages
 
 Sadece mesajı yaz, başlık veya açıklama ekleme. Maksimum 5 kelime!''';
 
-      final response = await _chatService.sendMessage(prompt);
+      // Hata durumunda GeminiException fırlatır (catch'te yedek mesaj kullanılır)
+      final response = await _chatService.sendMessageOrThrow(prompt);
       
       // Mesajı temizle ve kontrol et
       String cleanMessage = response.trim();
@@ -472,6 +488,7 @@ Sadece mesajı yaz, başlık veya açıklama ekleme. Maksimum 5 kelime!''';
       
       // Bugünün tarihini kaydet
       _lastGreetingDate = DateFormat("yyyy-MM-dd").format(DateTime.now());
+      await _aiCache.set('greeting', cleanMessage);
       
       if (mounted) {
         setState(() {
@@ -494,6 +511,25 @@ Sadece mesajı yaz, başlık veya açıklama ekleme. Maksimum 5 kelime!''';
   Future<void> _generatePersonalizedSuggestion() async {
     if (_userId == null) return;
 
+    // Bugün için önbellekte öneriler varsa Gemini'yi çağırma
+    final cachedSuggestions = await _aiCache.get('suggestions');
+    if (cachedSuggestions != null) {
+      final cached = cachedSuggestions
+          .split('\n')
+          .where((l) => l.trim().isNotEmpty)
+          .toList();
+      if (cached.isNotEmpty) {
+        if (mounted) {
+          setState(() {
+            _selectedSuggestions = cached;
+            _loadingSuggestion = false;
+          });
+        }
+        return;
+      }
+    }
+
+    if (!mounted) return;
     setState(() => _loadingSuggestion = true);
 
     try {
@@ -534,7 +570,8 @@ Sadece mesajı yaz, başlık veya açıklama ekleme. Maksimum 5 kelime!''';
 
 Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numaralandırma (1., 2., 3. gibi) veya madde işareti (-) kullanmadan, sadece metin olarak ver. Her öneri ayrı bir satırda olsun. Türkçe yanıt ver. Sadece önerileri yaz, başlık veya açıklama ekleme.''';
 
-      final response = await _chatService.sendMessage(prompt);
+      // Hata durumunda GeminiException fırlatır (catch'te yedek öneri kullanılır)
+      final response = await _chatService.sendMessageOrThrow(prompt);
 
       if (mounted) {
         // Yanıtı satırlara böl ve temizle
@@ -553,6 +590,11 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             .take(5) // Maksimum 5 öneri
             .toList();
 
+        if (suggestions.isNotEmpty) {
+          await _aiCache.set('suggestions', suggestions.join('\n'));
+        }
+
+        if (!mounted) return;
         setState(() {
           _selectedSuggestions = suggestions.isNotEmpty
               ? suggestions
@@ -628,7 +670,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
 
   // Verileri yenile
   Future<void> _refreshData() async {
-    await _loadProfileAndCalculate();
+    await _loadProfileAndCalculate(loadGreeting: false);
     await _fetchWaterCount();
   }
 
