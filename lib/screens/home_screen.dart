@@ -705,26 +705,25 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                         children: [
                           // Merhaba Mesajı
                           _buildGreetingCard(theme),
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 16),
                           
                           // Günlük Öneriler
                           if (_selectedSuggestions.isNotEmpty)
                             _buildDailySuggestionCard(theme),
                           if (_selectedSuggestions.isNotEmpty)
-                            const SizedBox(height: 24),
-                          const SizedBox(height: 24),
+                            const SizedBox(height: 16),
                           
                           // Günlük Kalori Kartı
                           _buildCalorieCard(theme),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
                           
                           // Makro Besinler (Protein, Karbonhidrat, Yağ)
                           _buildMacroCards(theme, isSmallScreen, context),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 24),
                           
                           // Aksiyon Butonları (2x2 Grid)
                           _buildActionButtons(theme, isSmallScreen, context),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 24),
                           
                           // Su Takibi
                           _buildWaterTracker(theme, context),
@@ -813,7 +812,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
         : 'Merhaba 👋';
     
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
         borderRadius: BorderRadius.circular(20),
@@ -822,20 +821,19 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
       child: Row(
         children: [
           Container(
-            width: 60,
-            height: 60,
+            width: 46,
+            height: 46,
             decoration: BoxDecoration(
-              color: AppColors.primaryGreen,
-              borderRadius: BorderRadius.circular(30),
+              color: AppColors.secondaryGreen,
+              shape: BoxShape.circle,
             ),
-            child: const Center(
-              child: Text(
-                '👋',
-                style: TextStyle(fontSize: 32),
-              ),
+            child: Icon(
+              Icons.auto_awesome_rounded,
+              color: AppColors.primaryGreen,
+              size: 24,
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -843,7 +841,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 Text(
                   greetingTitle,
                   style: GoogleFonts.inter(
-                    fontSize: 18,
+                    fontSize: 17,
                     fontWeight: FontWeight.w600,
                     color: AppColors.getPrimaryText(context),
                   ),
@@ -889,7 +887,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
 
   Widget _buildDailySuggestionCard(ThemeData theme) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
         borderRadius: BorderRadius.circular(20),
@@ -989,10 +987,10 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
     final remaining = _targetCalories - _dailyCalories;
 
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.primaryGreen,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [AppColors.cardShadow],
       ),
       child: Column(
@@ -1004,13 +1002,13 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               Text(
                 'Günlük Kalori',
                 style: GoogleFonts.inter(
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: Colors.white,
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.progressFilled.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(20),
@@ -1018,7 +1016,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                 child: Text(
                   '${(_dailyCalories / _targetCalories * 100).toInt()}%',
                   style: GoogleFonts.inter(
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),
@@ -1026,43 +1024,43 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
                 '$_dailyCalories',
                 style: GoogleFonts.inter(
-                  fontSize: 48,
+                  fontSize: 32,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
               ),
               const SizedBox(width: 8),
               Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 5),
                 child: Text(
                   '/ $_targetCalories kcal',
                   style: GoogleFonts.inter(
-                    fontSize: 16,
+                    fontSize: 14,
                     color: Colors.white.withOpacity(0.9),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           // Custom Progress Bar
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: LinearProgressIndicator(
               value: progress > 1 ? 1 : progress,
-              minHeight: 14,
+              minHeight: 8,
               backgroundColor: AppColors.progressEmpty,
               valueColor: const AlwaysStoppedAnimation<Color>(AppColors.progressFilled),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
           Text(
             remaining > 0 
                 ? '$remaining kcal kaldı'
@@ -1072,11 +1070,11 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
               color: Colors.white.withOpacity(0.95),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             '* Kalori değerleri tahminidir',
             style: GoogleFonts.inter(
-              fontSize: 11,
+              fontSize: 10.5,
               color: Colors.white.withOpacity(0.8),
               fontStyle: FontStyle.italic,
             ),
@@ -1100,7 +1098,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             context,
           ),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 10),
         Expanded(
           child: _buildMacroCard(
             theme,
@@ -1112,7 +1110,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             context,
           ),
         ),
-        const SizedBox(width: 14),
+        const SizedBox(width: 10),
         Expanded(
           child: _buildMacroCard(
             theme,
@@ -1138,37 +1136,37 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
     BuildContext context,
   ) {
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.getBorderDivider(context), width: 1),
         boxShadow: [AppColors.softShadow],
       ),
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(14),
+              color: color.withOpacity(0.4),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: Icon(icon, color: Color.lerp(color, Colors.black, 0.45), size: 20),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 10),
           Text(
             '$value$unit',
             style: GoogleFonts.inter(
-              fontSize: 22,
+              fontSize: 17,
               fontWeight: FontWeight.bold,
               color: AppColors.getPrimaryText(context),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 2),
           Text(
             label,
             style: GoogleFonts.inter(
-              fontSize: 12,
+              fontSize: 11.5,
               color: AppColors.getSecondaryText(context),
             ),
             textAlign: TextAlign.center,
@@ -1185,19 +1183,19 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
         Text(
           'Yemek Ekle',
           style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
             color: AppColors.getPrimaryText(context),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 14,
-          mainAxisSpacing: 14,
-          childAspectRatio: 1.1,
+          crossAxisSpacing: 12,
+          mainAxisSpacing: 12,
+          childAspectRatio: 1.7,
           children: [
             _buildActionButton(
               theme,
@@ -1249,11 +1247,11 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
           decoration: BoxDecoration(
             color: AppColors.getCardBackground(context),
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.getBorderDivider(context), width: 1),
             boxShadow: [AppColors.softShadow],
           ),
@@ -1261,14 +1259,14 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(16),
+                  color: color.withOpacity(0.45),
+                  borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: color, size: 32),
+                child: Icon(icon, color: AppColors.primaryGreen, size: 24),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(
                 label,
                 style: GoogleFonts.inter(
@@ -1287,7 +1285,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
 
   Widget _buildWaterTracker(ThemeData theme, BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
         borderRadius: BorderRadius.circular(20),
@@ -1306,20 +1304,20 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: AppColors.waterFilled.withOpacity(0.15),
+                          color: AppColors.waterFilled.withOpacity(0.35),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Icon(
+                        child: const Icon(
                           Icons.water_drop,
-                          color: AppColors.waterFilled,
-                          size: 24,
+                          color: Color(0xFF3B8DBD),
+                          size: 22,
                         ),
                       ),
                       const SizedBox(width: 12),
                       Text(
                         'Su Takibi',
                         style: GoogleFonts.inter(
-                          fontSize: 18,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
                           color: AppColors.getPrimaryText(context),
                         ),
@@ -1331,7 +1329,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                     style: GoogleFonts.inter(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.waterFilled,
+                      color: const Color(0xFF3B8DBD),
                     ),
                   ),
                 ],
@@ -1393,7 +1391,7 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
                           margin: EdgeInsets.only(
                             right: index < _targetWater - 1 ? 8 : 0,
                           ),
-                          height: 40,
+                          height: 34,
                           decoration: BoxDecoration(
                             color: index < _waterCount
                                 ? (_waterCount == _targetWater
