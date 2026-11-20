@@ -324,6 +324,9 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                   _buildSectionCard(
                     context: context,
                     title: 'Kişisel Bilgiler',
+                    expanded: _personalInfoExpanded,
+                    onToggle: () => setState(
+                        () => _personalInfoExpanded = !_personalInfoExpanded),
                     children: [
                       _buildInfoTile(
                         context: context,
@@ -509,11 +512,24 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
     );
   }
 
+  bool _personalInfoExpanded = false; // Kişisel bilgiler varsayılan kapalı
+
   Widget _buildSectionCard({
     required BuildContext context,
     required String title,
     required List<Widget> children,
+    bool? expanded, // null: sabit açık kart, değilse açılır/kapanır
+    VoidCallback? onToggle,
   }) {
+    final collapsible = expanded != null;
+    final titleText = Text(
+      title,
+      style: GoogleFonts.inter(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        color: AppColors.getPrimaryText(context),
+      ),
+    );
     return Container(
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
@@ -529,18 +545,43 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              title,
-              style: GoogleFonts.inter(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.getPrimaryText(context),
+          if (collapsible)
+            InkWell(
+              onTap: onToggle,
+              borderRadius: BorderRadius.circular(16),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Expanded(child: titleText),
+                    AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: const Duration(milliseconds: 200),
+                      child: Icon(
+                        Icons.keyboard_arrow_down_rounded,
+                        color: AppColors.getSecondaryText(context),
+                      ),
+                    ),
+                  ],
+                ),
               ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: titleText,
             ),
-          ),
-          ...children,
+          if (!collapsible)
+            ...children
+          else
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: expanded
+                  ? Column(children: children)
+                  : const SizedBox(width: double.infinity),
+            ),
         ],
       ),
     );

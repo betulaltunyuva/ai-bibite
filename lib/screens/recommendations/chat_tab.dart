@@ -16,6 +16,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   bool get wantKeepAlive => true;
 
   final TextEditingController _messageController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   final RecipeService _recipeService = RecipeService();
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final supabase = Supabase.instance.client;
@@ -39,6 +40,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   @override
   void dispose() {
     _messageController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -67,6 +69,29 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
 
   /// ChatPage açıldığında Supabase'den tüm mesajları yükle
   /// Local listeyi sıfırlayıp sadece Supabase'den gelen mesajları göster
+  /// Sohbetin en altına kaydırır (yerleşim tamamlandıktan sonra).
+  void _scrollToBottom({bool animate = false}) {
+    void go() {
+      if (!mounted || !_scrollController.hasClients) return;
+      final max = _scrollController.position.maxScrollExtent;
+      if (animate) {
+        _scrollController.animateTo(
+          max,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      } else {
+        _scrollController.jumpTo(max);
+      }
+    }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      go();
+      // Uzun mesajların yerleşimi bittikten sonra bir kez daha düzelt
+      WidgetsBinding.instance.addPostFrameCallback((_) => go());
+    });
+  }
+
   Future<void> loadChatMessages() async {
     // Eğer zaten yükleme yapılıyorsa, tekrar başlatma
     if (_loadingMessages) return;
@@ -116,6 +141,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
             _messages = loadedMessages;
             _loadingMessages = false;
           });
+          _scrollToBottom();
         } else {
           // Veri yoksa boş liste
           setState(() {
@@ -217,6 +243,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
       _loading = true;
     });
     _messageController.clear();
+    _scrollToBottom(animate: true);
 
     // 2. Aynı anda saveChatMessage() ile Supabase'e kaydet
     await saveChatMessage('user', text);
@@ -238,6 +265,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
           _messages.add({"role": "ai", "text": response});
           _loading = false;
         });
+        _scrollToBottom(animate: true);
 
         // 4. Supabase'e kaydet
         await saveChatMessage('assistant', response);
@@ -625,6 +653,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
             child: _loadingMessages
                 ? const Center(child: CircularProgressIndicator())
                 : ListView.builder(
+                    controller: _scrollController,
                     padding: const EdgeInsets.all(16),
                     itemCount: _messages.length,
                     itemBuilder: (context, index) {
