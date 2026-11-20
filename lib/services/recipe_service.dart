@@ -1,8 +1,7 @@
-import 'dart:convert';
-import 'package:http/http.dart' as http;
+import 'gemini_client.dart';
 
 class RecipeService {
-  static const String apiKey = String.fromEnvironment('GEMINI_API_KEY');
+  final GeminiClient _client = GeminiClient();
 
   Future<String> getRecipeRecommendation({
     required String userMessage,
@@ -28,39 +27,21 @@ Lütfen kullanıcının profil bilgilerine uygun, detaylı bir tarif öner. Tari
 Türkçe olarak yanıt ver.
 ''';
 
-      final url = Uri.parse(
-          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent");
-
-      final response = await http.post(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: jsonEncode({
-          "contents": [
-            {
-              "parts": [
-                {"text": enhancedMessage}
-              ]
-            }
+      final data = await _client.generate([
+        {
+          "parts": [
+            {"text": enhancedMessage}
           ]
-        }),
-      );
-
-      if (response.statusCode != 200) {
-        final data = jsonDecode(response.body);
-        final errorMessage = data["error"]?["message"] ?? "Bilinmeyen hata";
-        return "API Hatası (${response.statusCode}): $errorMessage";
-      }
-
-      final data = jsonDecode(response.body);
+        }
+      ]);
 
       if (data["candidates"] == null || data["candidates"].isEmpty) {
         return "Hata: API'den yanıt alınamadı.";
       }
 
       return data["candidates"][0]["content"]["parts"][0]["text"];
+    } on GeminiException catch (e) {
+      return e.message;
     } catch (e) {
       return "Hata oluştu: $e";
     }

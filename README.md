@@ -160,12 +160,18 @@ The project combines artificial intelligence, food image analysis, personalized 
 
 The Firebase config file is not stored in the repository. Download `google-services.json` for the `com.betul.aibibite` Android app from the Firebase Console (Project settings → Your apps) and place it at `android/app/google-services.json`.
 
-The Gemini API key is not stored in the repository. Provide it at build time:
-
 ```bash
 flutter pub get
-flutter run --dart-define=GEMINI_API_KEY=your_api_key
+flutter run
 ```
+
+### AI Setup
+
+The Gemini API key never ships with the app. It is stored as a Supabase secret and Gemini is called through an authenticated Edge Function.
+
+1. Run `supabase_ai_usage.sql` in the Supabase SQL editor (creates the per-user daily usage counter).
+2. Add the secret: `supabase secrets set GEMINI_API_KEY=<your_key>`
+3. Deploy the function: `supabase functions deploy gemini-proxy`
 
 ---
 

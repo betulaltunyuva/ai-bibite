@@ -1,10 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 
+import 'gemini_client.dart';
+
 class GeminiVisionService {
-  static const String apiKey = String.fromEnvironment('GEMINI_API_KEY');
+  final GeminiClient _client = GeminiClient();
 
   Future<Map<String, dynamic>> analyzeFoodImage(File imageFile) async {
     try {
@@ -13,17 +14,7 @@ class GeminiVisionService {
       final base64Image = base64Encode(bytes);
       final mimeType = _getMimeType(imageFile.path);
 
-      final url = Uri.parse(
-          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent");
-
-      final response = await http.post(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: jsonEncode({
-          "contents": [
+      final data = await _client.generate(<Map<String, dynamic>>[
             {
               "parts": [
                 {
@@ -37,15 +28,7 @@ class GeminiVisionService {
                 }
               ]
             }
-          ]
-        }),
-      );
-
-      if (response.statusCode != 200) {
-        throw Exception("API Hatası: ${response.statusCode}");
-      }
-
-      final data = jsonDecode(response.body);
+          ]);
       final text = data["candidates"]?[0]?["content"]?["parts"]?[0]?["text"] ?? "";
 
       // JSON'u parse et
@@ -64,33 +47,15 @@ class GeminiVisionService {
 
   Future<Map<String, dynamic>> analyzeFoodText(String foodText) async {
     try {
-      final url = Uri.parse(
-          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent");
-
       final prompt = "$foodText besin değeri nedir? Şu bilgileri JSON formatında döndür: {\"name\": \"yemek adı\", \"calories\": sayı, \"protein\": sayı, \"carbs\": sayı, \"fat\": sayı, \"ingredients\": [\"malzeme1\", \"malzeme2\"]}. Sadece JSON döndür, başka açıklama yapma.";
 
-      final response = await http.post(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: jsonEncode({
-          "contents": [
+      final data = await _client.generate(<Map<String, dynamic>>[
             {
               "parts": [
                 {"text": prompt}
               ]
             }
-          ]
-        }),
-      );
-
-      if (response.statusCode != 200) {
-        throw Exception("API Hatası: ${response.statusCode}");
-      }
-
-      final data = jsonDecode(response.body);
+          ]);
       final text = data["candidates"]?[0]?["content"]?["parts"]?[0]?["text"] ?? "";
 
       try {
@@ -126,9 +91,6 @@ class GeminiVisionService {
       final base64Image = base64Encode(bytes);
       final mimeType = _getMimeType(imageFile.path);
 
-      final url = Uri.parse(
-          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent");
-
       final detailedPrompt = """
 Bu fotoğraftaki yemeğin detaylı besin analizini yap. Aşağıdaki JSON formatını kullanarak tüm bilgileri döndür. Sadece JSON döndür, başka açıklama yapma.
 
@@ -153,14 +115,7 @@ Bu fotoğraftaki yemeğin detaylı besin analizini yap. Aşağıdaki JSON format
 }
 """;
 
-      final response = await http.post(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: jsonEncode({
-          "contents": [
+      final data = await _client.generate(<Map<String, dynamic>>[
             {
               "parts": [
                 {"text": detailedPrompt},
@@ -172,15 +127,7 @@ Bu fotoğraftaki yemeğin detaylı besin analizini yap. Aşağıdaki JSON format
                 }
               ]
             }
-          ]
-        }),
-      );
-
-      if (response.statusCode != 200) {
-        throw Exception("API Hatası: ${response.statusCode}");
-      }
-
-      final data = jsonDecode(response.body);
+          ]);
       final text = data["candidates"]?[0]?["content"]?["parts"]?[0]?["text"] ?? "";
 
       try {
@@ -200,9 +147,6 @@ Bu fotoğraftaki yemeğin detaylı besin analizini yap. Aşağıdaki JSON format
   /// Metin tabanlı detaylı analiz
   Future<Map<String, dynamic>> analyzeFoodTextDetailed(String foodText) async {
     try {
-      final url = Uri.parse(
-          "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent");
-
       final detailedPrompt = """
 "$foodText" besin değeri nedir? Aşağıdaki JSON formatını kullanarak tüm bilgileri döndür. Sadece JSON döndür, başka açıklama yapma.
 
@@ -227,28 +171,13 @@ Bu fotoğraftaki yemeğin detaylı besin analizini yap. Aşağıdaki JSON format
 }
 """;
 
-      final response = await http.post(
-        url,
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey,
-        },
-        body: jsonEncode({
-          "contents": [
+      final data = await _client.generate(<Map<String, dynamic>>[
             {
               "parts": [
                 {"text": detailedPrompt}
               ]
             }
-          ]
-        }),
-      );
-
-      if (response.statusCode != 200) {
-        throw Exception("API Hatası: ${response.statusCode}");
-      }
-
-      final data = jsonDecode(response.body);
+          ]);
       final text = data["candidates"]?[0]?["content"]?["parts"]?[0]?["text"] ?? "";
 
       try {
