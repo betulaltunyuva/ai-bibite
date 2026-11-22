@@ -41,7 +41,11 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<key>NSCameraUsageDescription</key>
+	<string>Yemeklerinin fotoğrafını çekmek ve ürün barkodlarını taramak için kameraya erişmemiz gerekiyor.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Galeriden yemek fotoğrafı seçebilmen için fotoğraflarına erişmemiz gerekiyor.</string>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
