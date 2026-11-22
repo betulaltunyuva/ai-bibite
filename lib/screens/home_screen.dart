@@ -11,6 +11,7 @@ import '../services/supabase_helper.dart';
 import '../services/nutrition_calculator_service.dart';
 import '../services/chat_service.dart';
 import '../services/ai_daily_cache.dart';
+import '../services/daily_calorie_service.dart';
 import '../theme/app_colors.dart';
 import 'food_analyzing_screen.dart';
 import 'manual_food_entry_screen.dart';
@@ -61,6 +62,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   final NutritionixService _nutritionixService = NutritionixService();
   final ChatService _chatService = ChatService();
   final AiDailyCache _aiCache = AiDailyCache();
+  final DailyCalorieService _dailyCalorieService = DailyCalorieService();
   bool _loading = false;
 
   // Animasyonlar
@@ -314,25 +316,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
       );
 
       // Profil verisi olsun veya olmasın, hesaplama yap
-      final gender = profile?['gender'] as String?;
-      final birthYear = profile?['birth_year'] as int?;
-      final height = profile?['height'] as int?;
       final weight = profile?['weight'] as int?;
-      final activityLevel = profile?['activity_level'] as String?;
-      final goal = profile?['goal'] as String?;
-
-      // Yaş hesapla
-      final age = NutritionCalculatorService.calculateAge(birthYear);
 
       // TDEE hesapla (profil bilgileri eksik olsa bile hesaplama yapılır, varsayılan değerler kullanılır)
-      final targetCalories = NutritionCalculatorService.calculateTDEE(
-        gender: gender,
-        age: age,
-        height: height,
-        weight: weight,
-        activityLevel: activityLevel,
-        goal: goal,
-      );
+      final targetCalories = DailyCalorieService.targetFromProfile(profile);
 
       // Makroları hesapla (profil bilgileri eksik olsa bile hesaplama yapılır)
       final protein = NutritionCalculatorService.calculateProtein(weight);
@@ -616,40 +603,8 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
   // Bugün tüketilen toplam kaloriyi getir
   // SADECE öğünler (daily_meals) tablosundan, sadece fotoğrafı olan öğünlerin kalorilerini sayar
   Future<int> _getTodayCalories() async {
-    try {
-      if (_userId == null) return 0;
-
-      int total = 0;
-
-      // SADECE daily_meals tablosundan bugünün kalorilerini çek
-      // Sadece image_url null olmayan kayıtların kalorilerini say (fotoğrafı olan öğünler)
-      final dailyMealsResult = await _supabaseHelper.executeQuerySilent(
-        () => supabase
-            .from('daily_meals')
-            .select('calorie, image_url')
-            .eq('user_id', _userId!)
-            .eq('date', _today),
-      );
-
-      if (dailyMealsResult != null) {
-        final meals = dailyMealsResult as List<dynamic>? ?? [];
-        for (var item in meals) {
-          final mealMap = item as Map<String, dynamic>?;
-          if (mealMap == null) continue;
-          
-          final imageUrl = mealMap['image_url'] as String?;
-          // Sadece fotoğrafı olan öğünlerin kalorilerini say (image_url null değil ve boş değil)
-          if (imageUrl != null && imageUrl.isNotEmpty) {
-            final calorie = mealMap['calorie'] as num?;
-            total += calorie?.toInt() ?? 0;
-          }
-        }
-      }
-
-      return total;
-    } catch (e) {
-      return 0;
-    }
+    if (_userId == null) return 0;
+    return _dailyCalorieService.getConsumed(userId: _userId, date: _today);
   }
 
   @override
