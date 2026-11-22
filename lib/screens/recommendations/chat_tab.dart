@@ -253,9 +253,15 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         await _loadProfile();
       }
 
+      // Mevcut mesaj hariç önceki konuşma (bağlam için)
+      final history = _messages.length > 1
+          ? _messages.sublist(0, _messages.length - 1)
+          : <Map<String, String>>[];
+
       final response = await _recipeService.getRecipeRecommendation(
         userMessage: text,
         profileData: _profileData ?? {},
+        history: history,
       );
 
       if (mounted) {

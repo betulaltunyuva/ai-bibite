@@ -3,37 +3,54 @@ import 'gemini_client.dart';
 class RecipeService {
   final GeminiClient _client = GeminiClient();
 
+  /// Sohbet cevabı üretir. Kullanıcı yemek/tarif istemediği sürece (ör. "merhaba")
+  /// tarif önermez, yazdığı mesaja göre doğal şekilde yanıt verir.
+  /// [history]: bu mesajdan önceki konuşma ({'role': 'user'|'ai', 'text': ...}).
   Future<String> getRecipeRecommendation({
     required String userMessage,
     required Map<String, dynamic> profileData,
+    List<Map<String, String>> history = const [],
   }) async {
     try {
       // Profil bilgilerinden özet oluştur
       final profileSummary = _buildProfileSummary(profileData);
-      
-      // Kullanıcı mesajına profil bilgilerini ekle
-      final enhancedMessage = '''
+
+      final instruction = '''Sen AI BiBite'sın: samimi, bilgili bir beslenme ve sağlıklı yaşam asistanısın.
+Kullanıcının yazdığı mesaja göre Türkçe, doğal ve kısa yanıt ver.
+- Selamlaşma, hal hatır, teşekkür, genel sohbet ya da beslenme dışı bir soruysa normal şekilde cevap ver; kesinlikle tarif ya da yemek önerme.
+- Beslenme, sağlık, kalori, egzersiz gibi bir soruysa o soruyu cevapla.
+- SADECE kullanıcı açıkça yemek, tarif, öğün ya da yiyecek önerisi isterse, profiline uygun bir tarif öner. Tarif şunları içersin: Malzemeler, Hazırlama adımları, Porsiyon bilgisi, Besin değerleri (kalori, protein, karbonhidrat, yağ), Hazırlama süresi.
+
 $profileSummary
+Kullanıcı mesajı: $userMessage''';
 
-Kullanıcı isteği: $userMessage
-
-Lütfen kullanıcının profil bilgilerine uygun, detaylı bir tarif öner. Tarif şunları içermeli:
-- Malzemeler listesi
-- Hazırlama adımları
-- Porsiyon bilgisi
-- Besin değerleri (kalori, protein, karbonhidrat, yağ)
-- Hazırlama süresi
-
-Türkçe olarak yanıt ver.
-''';
-
-      final data = await _client.generate([
-        {
-          "parts": [
-            {"text": enhancedMessage}
-          ]
+      // Önceki konuşmayı (son 8 mesaj) rol sırasına uygun şekilde ekle
+      final contents = <Map<String, dynamic>>[];
+      void addTurn(String role, String text) {
+        if (text.trim().isEmpty) return;
+        if (contents.isEmpty && role != 'user') return; // ilk tur kullanıcı olmalı
+        if (contents.isNotEmpty && contents.last['role'] == role) {
+          // Aynı rol art arda gelirse birleştir
+          final parts = contents.last['parts'] as List;
+          parts[0] = {'text': '${parts[0]['text']}\n$text'};
+        } else {
+          contents.add({
+            'role': role,
+            'parts': [
+              {'text': text}
+            ]
+          });
         }
-      ]);
+      }
+
+      final recent = history.length > 8 ? history.sublist(history.length - 8) : history;
+      for (final m in recent) {
+        addTurn(m['role'] == 'user' ? 'user' : 'model', m['text'] ?? '');
+      }
+      // Son tur kullanıcıdan olmalı: önceki tur da kullanıcıysa birleşir
+      addTurn('user', instruction);
+
+      final data = await _client.generate(contents);
 
       if (data["candidates"] == null || data["candidates"].isEmpty) {
         return "Hata: API'den yanıt alınamadı.";
