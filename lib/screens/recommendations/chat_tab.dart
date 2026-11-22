@@ -898,7 +898,36 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                 ),
               ],
             ),
-            child: Row(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Sohbet sürerken de erişilebilen kısayol
+                if (_messages.isNotEmpty)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: ActionChip(
+                        avatar: Icon(Icons.kitchen_rounded,
+                            size: 16, color: AppColors.primaryGreen),
+                        label: Text(
+                          'Elimdekilerle tarif',
+                          style: GoogleFonts.inter(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primaryGreen,
+                          ),
+                        ),
+                        backgroundColor: Colors.white,
+                        side: BorderSide(
+                          color: AppColors.primaryGreen.withOpacity(0.45),
+                        ),
+                        shape: const StadiumBorder(),
+                        onPressed: _loading ? null : _openIngredientPicker,
+                      ),
+                    ),
+                  ),
+                Row(
               children: [
                 Expanded(
                   child: TextField(
@@ -928,6 +957,8 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                     icon: const Icon(Icons.send, color: Colors.white),
                   ),
                 ),
+              ],
+            ),
               ],
             ),
           ),
