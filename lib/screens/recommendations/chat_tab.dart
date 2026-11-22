@@ -3,6 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/recipe_service.dart';
 import '../../services/supabase_helper.dart';
+import '../../services/daily_calorie_service.dart';
+import '../../theme/app_colors.dart';
+import 'ingredient_picker_sheet.dart';
 
 class ChatTab extends StatefulWidget {
   const ChatTab({super.key});
@@ -27,6 +30,8 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   bool _loading = false;
   bool _loadingMessages = false;
   Map<String, dynamic>? _profileData;
+  final DailyCalorieService _calorieService = DailyCalorieService();
+  ({int consumed, int target})? _daily; // Bugünkü kalori bilgisi (yüklenemezse null)
   final Set<int> _savedRecipeIndexes = {}; // Kaydedilen tarif mesajlarının indeksleri
 
   @override
@@ -35,6 +40,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
     // ChatPage açıldığında initState() içinde loadChatMessages() çalıştır
     _loadProfile();
     loadChatMessages();
+    _refreshDaily();
   }
 
   @override
@@ -42,6 +48,45 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
     _messageController.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  /// Bugünkü kalori bilgisini yeniler (sadece Supabase okuması, Gemini değil).
+  Future<void> _refreshDaily() async {
+    try {
+      final today = await _calorieService.getToday();
+      if (mounted) setState(() => _daily = today);
+    } catch (_) {
+      // Veri yüklenemezse şerit görünmez
+      if (mounted) setState(() => _daily = null);
+    }
+  }
+
+  String _fmt(int n) {
+    final s = n.abs().toString();
+    final buf = StringBuffer();
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 == 0) buf.write('.');
+      buf.write(s[i]);
+    }
+    return n < 0 ? '-$buf' : buf.toString();
+  }
+
+  Future<void> _openIngredientPicker() async {
+    if (_loading) return;
+    if (_profileData == null) await _loadProfile();
+    if (!mounted) return;
+
+    final raw = _profileData?['allergies'];
+    final allergies = raw is List ? raw.join(', ') : (raw?.toString() ?? '');
+
+    final message = await showIngredientPickerSheet(
+      context,
+      userId: supabase.auth.currentUser?.id,
+      allergies: allergies,
+    );
+    if (message != null && mounted) {
+      _sendMessage(preset: message);
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -231,8 +276,8 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
     }
   }
 
-  Future<void> _sendMessage() async {
-    final text = _messageController.text.trim();
+  Future<void> _sendMessage({String? preset}) async {
+    final text = (preset ?? _messageController.text).trim();
     if (text.isEmpty || _loading) return;
 
     // Kullanıcı mesaj yazınca:
@@ -242,7 +287,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
       _messages.add(userMessage);
       _loading = true;
     });
-    _messageController.clear();
+    if (preset == null) _messageController.clear(); // hızlı mesajlarda yazılan taslak korunur
     _scrollToBottom(animate: true);
 
     // 2. Aynı anda saveChatMessage() ile Supabase'e kaydet
@@ -258,10 +303,14 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
           ? _messages.sublist(0, _messages.length - 1)
           : <Map<String, String>>[];
 
+      // Gönderimden hemen önce günlük kalori bilgisini yenile (sadece Supabase)
+      await _refreshDaily();
+
       final response = await _recipeService.getRecipeRecommendation(
         userMessage: text,
         profileData: _profileData ?? {},
         history: history,
+        dailyContext: _daily,
       );
 
       if (mounted) {
@@ -290,6 +339,123 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
         await saveChatMessage('assistant', errorMessage);
       }
     }
+  }
+
+  Widget _buildDailyStrip() {
+    final d = _daily!;
+    final remaining = d.target - d.consumed;
+    final tail = remaining >= 0
+        ? 'kalan ${_fmt(remaining)} kcal'
+        : 'hedefi ${_fmt(-remaining)} kcal aştın';
+    final over = remaining < 0;
+    final color = over ? Colors.orange.shade700 : AppColors.primaryGreen;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.10),
+        border: Border(
+          bottom: BorderSide(color: color.withOpacity(0.2)),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.local_fire_department_rounded, size: 16, color: color),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              'Bugün ${_fmt(d.consumed)} / ${_fmt(d.target)} kcal · $tail',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.inter(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: AppColors.getPrimaryText(context),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildQuickActions() {
+    final prompts = <String>[
+      'Kahvaltı öner',
+      'Kalan kaloriye uygun akşam yemeği',
+      'Elimdekilerle tarif',
+      'Sağlıklı atıştırmalık',
+    ];
+
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: SingleChildScrollView(
+        reverse: true,
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Bugün ne yemek istersin?',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.inter(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: AppColors.getPrimaryText(context),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              runSpacing: 8,
+              children: prompts.map((label) {
+                final isIngredients = label == 'Elimdekilerle tarif';
+                return Material(
+                  color: AppColors.getCardBackground(context),
+                  shape: StadiumBorder(
+                    side: BorderSide(color: AppColors.primaryGreen.withOpacity(0.45)),
+                  ),
+                  child: InkWell(
+                    customBorder: const StadiumBorder(),
+                    onTap: _loading
+                        ? null
+                        : () => isIngredients
+                            ? _openIngredientPicker()
+                            : _sendMessage(preset: label),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (isIngredients) ...[
+                            Icon(Icons.kitchen_rounded,
+                                size: 16, color: AppColors.primaryGreen),
+                            const SizedBox(width: 6),
+                          ],
+                          Flexible(
+                            child: Text(
+                              label,
+                              style: GoogleFonts.inter(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.primaryGreen,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Yanıt gerçekten bir yemek tarifi mi? (Malzeme + hazırlanış bölümleri aranır.)
@@ -579,9 +745,12 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   Widget build(BuildContext context) {
     super.build(context);
     return Container(
-      color: Colors.grey.shade50,
+      color: AppColors.getBackground(context),
       child: Column(
         children: [
+          // Günün kalori bilgi şeridi
+          if (_daily != null) _buildDailyStrip(),
+
           // Sohbeti Sil butonu
           if (_messages.isNotEmpty)
             Container(
@@ -658,7 +827,9 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
           Expanded(
             child: _loadingMessages
                 ? const Center(child: CircularProgressIndicator())
-                : ListView.builder(
+                : _messages.isEmpty
+                    ? _buildQuickActions()
+                    : ListView.builder(
                     controller: _scrollController,
                     padding: const EdgeInsets.all(16),
                     itemCount: _messages.length,

@@ -6,22 +6,34 @@ class RecipeService {
   /// Sohbet cevabı üretir. Kullanıcı yemek/tarif istemediği sürece (ör. "merhaba")
   /// tarif önermez, yazdığı mesaja göre doğal şekilde yanıt verir.
   /// [history]: bu mesajdan önceki konuşma ({'role': 'user'|'ai', 'text': ...}).
+  /// [dailyContext]: bugün tüketilen kalori ve günlük hedef (varsa talimata eklenir).
   Future<String> getRecipeRecommendation({
     required String userMessage,
     required Map<String, dynamic> profileData,
     List<Map<String, String>> history = const [],
+    ({int consumed, int target})? dailyContext,
   }) async {
     try {
       // Profil bilgilerinden özet oluştur
       final profileSummary = _buildProfileSummary(profileData);
+
+      // Günlük kalori bilgisi (varsa)
+      var dailyLine = '';
+      if (dailyContext != null) {
+        final remaining = dailyContext.target - dailyContext.consumed;
+        final remainingText = remaining >= 0 ? '$remaining kcal' : '0 kcal (hedef aşıldı)';
+        dailyLine =
+            'Bugün tüketilen: ${dailyContext.consumed} kcal, günlük hedef: ${dailyContext.target} kcal, kalan: $remainingText\n';
+      }
 
       final instruction = '''Sen AI BiBite'sın: samimi, bilgili bir beslenme ve sağlıklı yaşam asistanısın.
 Kullanıcının yazdığı mesaja göre Türkçe, doğal ve kısa yanıt ver.
 - Selamlaşma, hal hatır, teşekkür, genel sohbet ya da beslenme dışı bir soruysa normal şekilde cevap ver; kesinlikle tarif ya da yemek önerme.
 - Beslenme, sağlık, kalori, egzersiz gibi bir soruysa o soruyu cevapla.
 - SADECE kullanıcı açıkça yemek, tarif, öğün ya da yiyecek önerisi isterse, profiline uygun bir tarif öner. Tarif şunları içersin: Malzemeler, Hazırlama adımları, Porsiyon bilgisi, Besin değerleri (kalori, protein, karbonhidrat, yağ), Hazırlama süresi.
+- Yemek önerirken kalan kaloriyi dikkate al.
 
-$profileSummary
+$profileSummary$dailyLine
 Kullanıcı mesajı: $userMessage''';
 
       // Önceki konuşmayı (son 8 mesaj) rol sırasına uygun şekilde ekle
