@@ -24,7 +24,6 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
   final supabase = Supabase.instance.client;
   final Color _mintColor = const Color(0xFF2E7D32);
-  final Color _softGrey = const Color(0xFFF2F2F2);
 
   List<Map<String, String>> _messages = [];
   bool _loading = false;
@@ -341,6 +340,40 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
     }
   }
 
+  Future<void> _confirmDeleteChat() async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          'Sohbeti Sil',
+          style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+        ),
+        content: Text(
+          'Tüm sohbet geçmişini silmek istediğinize emin misiniz?',
+          style: GoogleFonts.inter(),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('İptal', style: GoogleFonts.inter()),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: Text(
+              'Sil',
+              style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirm == true) {
+      await deleteAllMessages();
+    }
+  }
+
   Widget _buildDailyStrip() {
     final d = _daily!;
     final remaining = d.target - d.consumed;
@@ -473,8 +506,8 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
   Widget _buildSaveRecipeCard(int index, String recipeText) {
     final saved = _savedRecipeIndexes.contains(index);
     return Container(
-      margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      margin: const EdgeInsets.fromLTRB(4, 0, 4, 6),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -751,75 +784,36 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
           // Günün kalori bilgi şeridi
           if (_daily != null) _buildDailyStrip(),
 
-          // Sohbeti Sil butonu
+          // Sade üst çubuk: tarif kısayolu + sohbeti sil
           if (_messages.isNotEmpty)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
               decoration: BoxDecoration(
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 5,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                border: Border(
+                  bottom: BorderSide(color: AppColors.getBorderDivider(context)),
+                ),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   TextButton.icon(
-                    onPressed: () async {
-                      final confirm = await showDialog<bool>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: Text(
-                            'Sohbeti Sil',
-                            style: GoogleFonts.inter(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          content: Text(
-                            'Tüm sohbet geçmişini silmek istediğinize emin misiniz?',
-                            style: GoogleFonts.inter(),
-                          ),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              child: Text(
-                                'İptal',
-                                style: GoogleFonts.inter(),
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, true),
-                              style: TextButton.styleFrom(
-                                foregroundColor: Colors.red,
-                              ),
-                              child: Text(
-                                'Sil',
-                                style: GoogleFonts.inter(
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-
-                      if (confirm == true) {
-                        await deleteAllMessages();
-                      }
-                    },
-                    icon: Icon(Icons.delete_outline, color: Colors.red.shade600, size: 20),
+                    onPressed: _loading ? null : _openIngredientPicker,
+                    icon: Icon(Icons.kitchen_rounded,
+                        size: 18, color: AppColors.primaryGreen),
                     label: Text(
-                      'Sohbeti Sil',
+                      'Elimdekilerle tarif',
                       style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: Colors.red.shade600,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
+                        color: AppColors.primaryGreen,
                       ),
                     ),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'Sohbeti sil',
+                    onPressed: _confirmDeleteChat,
+                    icon: Icon(Icons.delete_outline_rounded,
+                        size: 22, color: AppColors.getSecondaryText(context)),
                   ),
                 ],
               ),
@@ -831,7 +825,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                     ? _buildQuickActions()
                     : ListView.builder(
                     controller: _scrollController,
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                     itemCount: _messages.length,
                     itemBuilder: (context, index) {
                       if (index < _messages.length) {
@@ -841,21 +835,22 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                         final bubble = Align(
                           alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
                           child: Container(
-                            padding: const EdgeInsets.all(16),
-                            margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                            margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 4),
                             constraints: BoxConstraints(
-                              maxWidth: MediaQuery.of(context).size.width * 0.75,
+                              maxWidth: MediaQuery.of(context).size.width * 0.82,
                             ),
                             decoration: BoxDecoration(
-                              color: isUser ? _mintColor : Colors.white,
-                              borderRadius: BorderRadius.circular(16),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.05),
-                                  blurRadius: 5,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
+                              color: isUser ? AppColors.primaryGreen : Colors.white,
+                              borderRadius: BorderRadius.only(
+                                topLeft: const Radius.circular(18),
+                                topRight: const Radius.circular(18),
+                                bottomLeft: Radius.circular(isUser ? 18 : 4),
+                                bottomRight: Radius.circular(isUser ? 4 : 18),
+                              ),
+                              border: isUser
+                                  ? null
+                                  : Border.all(color: AppColors.getBorderDivider(context)),
                             ),
                             child: isUser
                                 ? Text(
@@ -882,83 +877,97 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
                   ),
           ),
           if (_loading)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: CircularProgressIndicator(),
-            ),
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 10,
-                  offset: const Offset(0, -2),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Sohbet sürerken de erişilebilen kısayol
-                if (_messages.isNotEmpty)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: ActionChip(
-                        avatar: Icon(Icons.kitchen_rounded,
-                            size: 16, color: AppColors.primaryGreen),
-                        label: Text(
-                          'Elimdekilerle tarif',
-                          style: GoogleFonts.inter(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.primaryGreen,
-                          ),
-                        ),
-                        backgroundColor: Colors.white,
-                        side: BorderSide(
-                          color: AppColors.primaryGreen.withOpacity(0.45),
-                        ),
-                        shape: const StadiumBorder(),
-                        onPressed: _loading ? null : _openIngredientPicker,
-                      ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 14,
+                    height: 14,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppColors.primaryGreen,
                     ),
                   ),
-                Row(
+                  const SizedBox(width: 8),
+                  Text(
+                    'Yazıyor…',
+                    style: GoogleFonts.inter(
+                      fontSize: 12.5,
+                      color: AppColors.getSecondaryText(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: AppColors.getCardBackground(context),
+              border: Border(
+                top: BorderSide(color: AppColors.getBorderDivider(context)),
+              ),
+            ),
+            child: Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: _messageController,
+                    minLines: 1,
+                    maxLines: 4,
+                    textInputAction: TextInputAction.send,
                     decoration: InputDecoration(
-                      hintText: 'Örn: Kahvaltı öner',
+                      hintText: 'Bir şey yaz…',
+                      hintStyle: GoogleFonts.inter(
+                        fontSize: 14,
+                        color: AppColors.getSecondaryText(context),
+                      ),
                       filled: true,
-                      fillColor: _softGrey,
+                      fillColor: AppColors.getBackground(context),
+                      isDense: true,
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(24),
                         borderSide: BorderSide.none,
                       ),
-                      contentPadding: const EdgeInsets.all(16),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(24),
+                        borderSide: BorderSide.none,
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(24),
+                        borderSide: BorderSide(
+                          color: AppColors.primaryGreen.withOpacity(0.5),
+                        ),
+                      ),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 12,
+                      ),
                     ),
-                    style: GoogleFonts.inter(fontSize: 14),
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: AppColors.getPrimaryText(context),
+                    ),
                     onSubmitted: (_) => _sendMessage(),
                   ),
                 ),
-                const SizedBox(width: 12),
-                Container(
-                  decoration: BoxDecoration(
-                    color: _mintColor,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: IconButton(
-                    onPressed: _loading ? null : _sendMessage,
-                    icon: const Icon(Icons.send, color: Colors.white),
+                const SizedBox(width: 8),
+                Material(
+                  color: _loading
+                      ? AppColors.primaryGreen.withOpacity(0.5)
+                      : AppColors.primaryGreen,
+                  shape: const CircleBorder(),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: _loading ? null : () => _sendMessage(),
+                    child: const SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Icon(Icons.arrow_upward_rounded, color: Colors.white),
+                    ),
                   ),
                 ),
-              ],
-            ),
               ],
             ),
           ),
