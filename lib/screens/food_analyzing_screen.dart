@@ -83,8 +83,7 @@ class _FoodAnalyzingScreenState extends State<FoodAnalyzingScreen>
     final green = AppColors.primaryGreen;
 
     return Scaffold(
-      // Maskot görseli beyaz zeminli olduğu için açık temada zemin beyaz
-      backgroundColor: isDark ? AppColors.getBackground(context) : Colors.white,
+      backgroundColor: AppColors.getBackground(context),
       body: PopScope(
         canPop: false,
         child: SafeArea(
@@ -289,28 +288,28 @@ class _FoodAnalyzingScreenState extends State<FoodAnalyzingScreen>
         final bob = Curves.easeInOut.transform(_pulse.value) * -8;
         return Transform.translate(offset: Offset(0, bob), child: child);
       },
-      child: Container(
-        width: 110,
-        height: 110,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: isDark
-              ? null
-              : [
-                  BoxShadow(
-                    color: AppColors.primaryGreen.withOpacity(0.12),
-                    blurRadius: 20,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(24),
-          child: Padding(
-            padding: const EdgeInsets.all(6),
-            child: Image.asset(
-              'lib/assets/images/ai_bibite_analyzing.png.jpg',
+      // Şeffaf arka planlı maskot: kutu yok, arkasında yumuşak yeşil bir ışıma var
+      child: SizedBox(
+        height: 150,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: 170,
+              height: 110,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(100),
+                gradient: RadialGradient(
+                  colors: [
+                    AppColors.primaryGreen.withOpacity(0.16),
+                    AppColors.primaryGreen.withOpacity(0.0),
+                  ],
+                ),
+              ),
+            ),
+            Image.asset(
+              'lib/assets/images/ai_bibite_mascot.png',
+              height: 140,
               fit: BoxFit.contain,
               errorBuilder: (_, __, ___) => Icon(
                 Icons.psychology,
@@ -318,7 +317,7 @@ class _FoodAnalyzingScreenState extends State<FoodAnalyzingScreen>
                 color: AppColors.primaryGreen,
               ),
             ),
-          ),
+          ],
         ),
       ),
     );
