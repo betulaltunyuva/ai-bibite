@@ -7,6 +7,7 @@ import 'edit_profile_screen.dart';
 import 'settings_screen.dart';
 import 'support_screen.dart';
 import '../services/supabase_helper.dart';
+import '../services/nutrition_calculator_service.dart';
 import '../services/user_mood_service.dart' show UserMoodService, MoodType;
 
 class ProfileViewScreen extends StatefulWidget {
@@ -214,6 +215,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
             duration: const Duration(seconds: 4),
           ),
         );
+        await _signOut();
       }
     } catch (e) {
       print('Hesap silme işlemi başarısız: $e');
@@ -253,262 +255,436 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
     return value.toString();
   }
 
+  int? _ageValue() {
+    final birthYear = _profileData?['birth_year'];
+    final by = birthYear is int ? birthYear : int.tryParse('$birthYear');
+    return NutritionCalculatorService.calculateAge(by);
+  }
+
+  /// Vücut kitle indeksi (boy/kilo varsa)
+  double? _bmi() {
+    final h = _profileData?['height'];
+    final w = _profileData?['weight'];
+    final height = h is num ? h.toDouble() : double.tryParse('$h');
+    final weight = w is num ? w.toDouble() : double.tryParse('$w');
+    if (height == null || weight == null || height <= 0) return null;
+    final m = height / 100;
+    return weight / (m * m);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final age = _ageValue();
+    final bmi = _bmi();
+    final goal = _getValue('goal');
+    final activity = _getValue('activity_level');
+    final text = AppColors.getPrimaryText(context);
+
     return Scaffold(
       backgroundColor: AppColors.getBackground(context),
-      appBar: AppBar(
-        backgroundColor: AppColors.getCardBackground(context),
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: AppColors.primaryGreen),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(
-          'Profil',
-          style: GoogleFonts.inter(
-            color: AppColors.getPrimaryText(context),
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        centerTitle: true,
-      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Profil Başlık Kartı
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      color: AppColors.primaryGreen.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(16),
+                  _buildHero(goal, activity),
+
+                  // Özet istatistikleri (hero'nun üstüne biner)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Transform.translate(
+                      offset: const Offset(0, -28),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        decoration: BoxDecoration(
+                          color: AppColors.getCardBackground(context),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: AppColors.getBorderDivider(context)),
+                          boxShadow: [AppColors.cardShadow],
+                        ),
+                        child: Row(
+                          children: [
+                            _statItem(
+                              'Boy',
+                              _getValue('height') == 'Bilgi Yok' ? '-' : '${_getValue('height')} cm',
+                            ),
+                            _statDivider(),
+                            _statItem(
+                              'Kilo',
+                              _getValue('weight') == 'Bilgi Yok' ? '-' : '${_getValue('weight')} kg',
+                            ),
+                            _statDivider(),
+                            _statItem('Yaş', age != null ? '$age' : '-'),
+                            _statDivider(),
+                            _statItem('VKİ', bmi != null ? bmi.toStringAsFixed(1) : '-'),
+                          ],
+                        ),
+                      ),
                     ),
-                    child: Row(
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Dinamik Yüz Ifadesi
-                        _buildMoodAvatar(context),
-                        const SizedBox(width: 16),
-                        Expanded(
+                        // Kişisel Bilgiler (açılır/kapanır)
+                        _buildSectionCard(
+                          context: context,
+                          title: 'Kişisel Bilgiler',
+                          expanded: _personalInfoExpanded,
+                          onToggle: () => setState(
+                              () => _personalInfoExpanded = !_personalInfoExpanded),
+                          children: [
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.phone,
+                              title: 'Telefon',
+                              value: _getValue('phone'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.person,
+                              title: 'Cinsiyet',
+                              value: _getValue('gender'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.fitness_center,
+                              title: 'Aktivite Düzeyi',
+                              value: _getValue('activity_level'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.flag,
+                              title: 'Hedef',
+                              value: _getValue('goal'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.cake,
+                              title: 'Yaş',
+                              value: age != null ? '$age' : 'Bilgi Yok',
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.height,
+                              title: 'Boy',
+                              value: _getValue('height') == 'Bilgi Yok'
+                                  ? 'Bilgi Yok'
+                                  : '${_getValue('height')} cm',
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.monitor_weight,
+                              title: 'Kilo',
+                              value: _getValue('weight') == 'Bilgi Yok'
+                                  ? 'Bilgi Yok'
+                                  : '${_getValue('weight')} kg',
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.warning,
+                              title: 'Alerjiler',
+                              value: _getListValue('allergies'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.medical_services,
+                              title: 'Hastalıklar',
+                              value: _getListValue('diseases'),
+                            ),
+                            _buildDivider(context),
+                            _buildInfoTile(
+                              context: context,
+                              icon: Icons.restaurant_menu,
+                              title: 'Diyet Tipi',
+                              value: _getValue('diet_type'),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Menü
+                        Container(
+                          decoration: BoxDecoration(
+                            color: AppColors.getCardBackground(context),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: AppColors.getBorderDivider(context)),
+                          ),
+                          clipBehavior: Clip.antiAlias,
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                _getValue('name'),
-                                style: GoogleFonts.inter(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.getPrimaryText(context),
+                              _menuTile(
+                                icon: Icons.edit_outlined,
+                                title: 'Profili Düzenle',
+                                subtitle: 'Bilgilerini güncelle',
+                                onTap: () async {
+                                  final result = await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => const EditProfileScreen(),
+                                    ),
+                                  );
+                                  // Güncelleme yapıldıysa verileri yenile
+                                  if (result == true) {
+                                    _loadProfile();
+                                    _loadUserMood();
+                                  }
+                                },
+                              ),
+                              _buildDivider(context),
+                              _menuTile(
+                                icon: Icons.settings_outlined,
+                                title: 'Ayarlar',
+                                subtitle: 'Bildirimler, tema, güvenlik',
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const SettingsScreen()),
                                 ),
                               ),
-                              const SizedBox(height: 4),
-                              Text(
-                                _getValue('email'),
-                                style: GoogleFonts.inter(
-                                  fontSize: 14,
-                                  color: AppColors.getSecondaryText(context),
+                              _buildDivider(context),
+                              _menuTile(
+                                icon: Icons.help_outline_rounded,
+                                title: 'Yardım ve Destek',
+                                subtitle: 'SSS ve iletişim',
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const SupportScreen()),
                                 ),
                               ),
                             ],
                           ),
                         ),
+                        const SizedBox(height: 20),
+
+                        // Çıkış Yap
+                        SizedBox(
+                          width: double.infinity,
+                          height: 52,
+                          child: OutlinedButton.icon(
+                            onPressed: _signOut,
+                            icon: const Icon(Icons.logout_rounded, size: 20),
+                            label: const Text('Çıkış Yap'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: text,
+                              side: BorderSide(
+                                color: AppColors.getBorderDivider(context),
+                                width: 1.5,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              textStyle: GoogleFonts.inter(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 46,
+                          child: TextButton(
+                            onPressed: _showDeleteAccountDialog,
+                            style: TextButton.styleFrom(
+                              foregroundColor: const Color(0xFFD94F5C),
+                              textStyle: GoogleFonts.inter(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            child: const Text('Hesabı Sil'),
+                          ),
+                        ),
                       ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Kişisel Bilgiler Kartı
-                  _buildSectionCard(
-                    context: context,
-                    title: 'Kişisel Bilgiler',
-                    expanded: _personalInfoExpanded,
-                    onToggle: () => setState(
-                        () => _personalInfoExpanded = !_personalInfoExpanded),
-                    children: [
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.phone,
-                        title: 'Telefon',
-                        value: _getValue('phone'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.person,
-                        title: 'Cinsiyet',
-                        value: _getValue('gender'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.fitness_center,
-                        title: 'Aktivite Düzeyi',
-                        value: _getValue('activity_level'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.flag,
-                        title: 'Hedef',
-                        value: _getValue('goal'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.cake,
-                        title: 'Yaş',
-                        value: _getValue('age'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.height,
-                        title: 'Boy',
-                        value: _getValue('height') == 'Bilgi Yok' 
-                            ? 'Bilgi Yok' 
-                            : '${_getValue('height')} cm',
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.monitor_weight,
-                        title: 'Kilo',
-                        value: _getValue('weight') == 'Bilgi Yok' 
-                            ? 'Bilgi Yok' 
-                            : '${_getValue('weight')} kg',
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.warning,
-                        title: 'Alerjiler',
-                        value: _getListValue('allergies'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.medical_services,
-                        title: 'Hastalıklar',
-                        value: _getListValue('diseases'),
-                      ),
-                      _buildDivider(context),
-                      _buildInfoTile(
-                        context: context,
-                        icon: Icons.restaurant_menu,
-                        title: 'Diyet Tipi',
-                        value: _getValue('diet_type'),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-
-                  // Profili Düzenle Butonu
-                  _buildActionButton(
-                    context: context,
-                    icon: Icons.edit,
-                    title: 'Profili Düzenle',
-                    onTap: () async {
-                      final result = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const EditProfileScreen(),
-                        ),
-                      );
-                      // Eğer güncelleme yapıldıysa (result == true), verileri yenile
-                      if (result == true) {
-                        _loadProfile();
-                        _loadUserMood(); // Yüz ifadesini de güncelle
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Ayarlar Butonu
-                  _buildActionButton(
-                    context: context,
-                    icon: Icons.settings,
-                    title: 'Ayarlar',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const SettingsScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Yardım ve Destek Butonu
-                  _buildActionButton(
-                    context: context,
-                    icon: Icons.help_outline,
-                    title: 'Yardım ve Destek',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const SupportScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 20),
-
-                  // Çıkış Yap Butonu
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      onPressed: _signOut,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 4,
-                      ),
-                      child: Text(
-                        'Çıkış Yap',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  
-                  // Hesabı Sil Butonu
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-                    child: ElevatedButton(
-                      onPressed: _showDeleteAccountDialog,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.red,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        elevation: 4,
-                      ),
-                      child: Text(
-                        'Hesabı Sil',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
                     ),
                   ),
                 ],
               ),
             ),
+    );
+  }
+
+  Widget _buildHero(String goal, String activity) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(
+        20,
+        MediaQuery.of(context).padding.top + 8,
+        20,
+        52,
+      ),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryGreen,
+            Color.lerp(AppColors.primaryGreen, Colors.black, 0.25)!,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              IconButton(
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+                onPressed: () => Navigator.pop(context),
+              ),
+              Expanded(
+                child: Text(
+                  'Profil',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 48),
+            ],
+          ),
+          const SizedBox(height: 8),
+          _buildMoodAvatar(context),
+          const SizedBox(height: 14),
+          Text(
+            _getValue('name'),
+            textAlign: TextAlign.center,
+            style: GoogleFonts.inter(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              letterSpacing: -0.3,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            _getValue('email'),
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              color: Colors.white.withOpacity(0.8),
+            ),
+          ),
+          if (goal != 'Bilgi Yok' || activity != 'Bilgi Yok') ...[
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                if (goal != 'Bilgi Yok') _heroChip(Icons.flag_rounded, goal),
+                if (activity != 'Bilgi Yok') _heroChip(Icons.bolt_rounded, activity),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _heroChip(IconData icon, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.18),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: Colors.white),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statItem(String label, String value) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: GoogleFonts.inter(
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+              color: AppColors.getPrimaryText(context),
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              color: AppColors.getSecondaryText(context),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statDivider() => Container(
+        width: 1,
+        height: 30,
+        color: AppColors.getBorderDivider(context),
+      );
+
+  Widget _menuTile({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      onTap: onTap,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      leading: Container(
+        padding: const EdgeInsets.all(9),
+        decoration: BoxDecoration(
+          color: AppColors.secondaryGreen,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(icon, color: AppColors.primaryGreen, size: 22),
+      ),
+      title: Text(
+        title,
+        style: GoogleFonts.inter(
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          color: AppColors.getPrimaryText(context),
+        ),
+      ),
+      subtitle: Text(
+        subtitle,
+        style: GoogleFonts.inter(
+          fontSize: 12.5,
+          color: AppColors.getSecondaryText(context),
+        ),
+      ),
+      trailing: Icon(Icons.chevron_right_rounded, color: AppColors.getSecondaryText(context)),
     );
   }
 
@@ -525,22 +701,16 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
     final titleText = Text(
       title,
       style: GoogleFonts.inter(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
         color: AppColors.getPrimaryText(context),
       ),
     );
     return Container(
       decoration: BoxDecoration(
         color: AppColors.getCardBackground(context),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.getBorderDivider(context)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -622,50 +792,6 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
     );
   }
 
-  Widget _buildActionButton({
-    required BuildContext context,
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.getCardBackground(context),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.getBorderDivider(context)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 5,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            Icon(icon, color: AppColors.primaryGreen),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Text(
-                title,
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.getPrimaryText(context),
-                ),
-              ),
-            ),
-            Icon(Icons.chevron_right, color: AppColors.getSecondaryText(context)),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// Dinamik yüz ifadesi avatar widget'ı (animasyonlu)
   Widget _buildMoodAvatar(BuildContext context) {
     return AnimatedSwitcher(
@@ -686,11 +812,11 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
       },
       child: Container(
         key: ValueKey(_currentMood),
-        width: 60,
-        height: 60,
+        width: 84,
+        height: 84,
         decoration: BoxDecoration(
-          color: AppColors.getCardBackground(context),
-          borderRadius: BorderRadius.circular(15),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(26),
           border: Border.all(
             color: Color(UserMoodService.getMoodColor(_currentMood)).withOpacity(0.3),
             width: 2,
@@ -717,7 +843,7 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                 )
               : Text(
                   UserMoodService.getMoodEmoji(_currentMood),
-                  style: const TextStyle(fontSize: 32),
+                  style: const TextStyle(fontSize: 46),
                 ),
         ),
       ),

@@ -22,9 +22,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   print("BACKGROUND MESSAGE: ${message.notification?.title}");
 }
 
-void main() {
+Future<void> main() async {
   // WidgetsFlutterBinding'i hemen başlat
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Kaydedilmiş tema tercihini yükle (hızlı, yerel)
+  await ThemeService().load();
 
   // Uygulamayı HEMEN başlat (Android splash ekranı minimum süre görünsün)
   runApp(const MyApp());
@@ -127,17 +130,19 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   final ThemeService _themeService = ThemeService();
 
+  void _onThemeChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
-    _themeService.addListener(() {
-      setState(() {});
-    });
+    _themeService.addListener(_onThemeChanged);
   }
 
   @override
   void dispose() {
-    _themeService.removeListener(() {});
+    _themeService.removeListener(_onThemeChanged);
     super.dispose();
   }
 

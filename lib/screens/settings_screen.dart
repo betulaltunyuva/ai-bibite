@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'login_screen.dart';
 import '../services/theme_service.dart';
 import '../services/supabase_helper.dart';
@@ -51,6 +52,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _loadSettings() async {
+    // Önce cihazdaki kayıt (tablo olmasa da ayarlar korunur)
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (mounted) {
+        setState(() {
+          _notificationsEnabled = prefs.getBool('set_notifications') ?? _notificationsEnabled;
+          _emailNotifications = prefs.getBool('set_email') ?? _emailNotifications;
+          _pushNotifications = prefs.getBool('set_push') ?? _pushNotifications;
+          _selectedLanguage = prefs.getString('set_language') ?? _selectedLanguage;
+        });
+      }
+    } catch (_) {}
+
     if (_userId == null) return;
 
     try {
@@ -77,6 +91,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _saveSettings() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('set_notifications', _notificationsEnabled);
+      await prefs.setBool('set_email', _emailNotifications);
+      await prefs.setBool('set_push', _pushNotifications);
+      await prefs.setString('set_language', _selectedLanguage);
+    } catch (_) {}
+
     if (_userId == null) return;
 
     try {
@@ -214,6 +236,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             duration: const Duration(seconds: 4),
           ),
         );
+        // Talep alındıktan sonra oturumu kapat
+        await _signOut();
       }
     } catch (e) {
       print('Hesap silme işlemi başarısız: $e');
@@ -471,49 +495,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // Çıkış Yap Butonu
             SizedBox(
               width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
+              height: 52,
+              child: OutlinedButton.icon(
                 onPressed: _signOut,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
+                icon: const Icon(Icons.logout_rounded, size: 20),
+                label: const Text('Çıkış Yap'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.getPrimaryText(context),
+                  side: BorderSide(color: AppColors.getBorderDivider(context), width: 1.5),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  elevation: 4,
-                ),
-                child: Text(
-                  'Çıkış Yap',
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
+                  textStyle: GoogleFonts.inter(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
               ),
             ),
-            const SizedBox(height: 12),
-            
+            const SizedBox(height: 8),
+
             // Hesabı Sil Butonu
             SizedBox(
               width: double.infinity,
-              height: 54,
-              child: ElevatedButton(
+              height: 48,
+              child: TextButton(
                 onPressed: _showDeleteAccountDialog,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 4,
+                style: TextButton.styleFrom(
+                  foregroundColor: const Color(0xFFD94F5C),
+                  textStyle: GoogleFonts.inter(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
-                child: Text(
-                  'Hesabı Sil',
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
+                child: const Text('Hesabı Sil'),
               ),
             ),
             const SizedBox(height: 20),
@@ -527,29 +536,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
     required String title,
     required List<Widget> children,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.getCardBackground(context),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [AppColors.softShadow],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              title,
-              style: GoogleFonts.inter(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.getPrimaryText(context),
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 4, bottom: 10),
+          child: Text(
+            title.toUpperCase(),
+            style: GoogleFonts.inter(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.8,
+              color: AppColors.getSecondaryText(context),
             ),
           ),
-          ...children,
-        ],
-      ),
+        ),
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.getCardBackground(context),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: AppColors.getBorderDivider(context)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(children: children),
+        ),
+      ],
     );
   }
 

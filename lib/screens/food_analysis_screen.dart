@@ -96,18 +96,41 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
       // analysisResult yerine widget.foodData kullanıyoruz
       final analysisResult = widget.foodData;
       
-      await Supabase.instance.client
-          .from('diary')
-          .insert({
-        'user_id': Supabase.instance.client.auth.currentUser!.id,
+      final client = Supabase.instance.client;
+      final basic = {
+        'user_id': client.auth.currentUser!.id,
         'food_name': analysisResult['name'] ?? 'Bilinmeyen',
-        'calories': (analysisResult['calories'] ?? 0) is int 
-            ? (analysisResult['calories'] ?? 0) 
+        'calories': (analysisResult['calories'] ?? 0) is int
+            ? (analysisResult['calories'] ?? 0)
             : ((analysisResult['calories'] ?? 0) as num).toInt(),
         'allergens': analysisResult['allergens'] ?? [],
         'summary': analysisResult['ai_summary'] ?? '',
         'created_at': DateTime.now().toIso8601String(),
-      });
+      };
+
+      // Detay alanları (supabase_diary_extended_columns.sql çalıştırıldıysa kaydedilir).
+      // Sütunlar yoksa eski kısa kayıt biçimine geri dönülür.
+      final extended = {
+        ...basic,
+        'protein': (analysisResult['protein'] as num?)?.toDouble(),
+        'carbs': (analysisResult['carbs'] as num?)?.toDouble(),
+        'fat': (analysisResult['fat'] as num?)?.toDouble(),
+        'fiber': (analysisResult['fiber'] as num?)?.toDouble(),
+        'sugar': (analysisResult['sugar'] as num?)?.toDouble(),
+        'health_score': (analysisResult['health_score'] as num?)?.toInt(),
+        'portion': analysisResult['portion']?.toString(),
+        'ingredients': [
+          ...(analysisResult['main_ingredients'] as List? ?? []),
+          ...(analysisResult['topping_ingredients'] as List? ?? []),
+        ],
+        'healthier_alternative': analysisResult['healthier_alternative']?.toString(),
+      };
+
+      try {
+        await client.from('diary').insert(extended);
+      } on PostgrestException {
+        await client.from('diary').insert(basic);
+      }
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

@@ -50,6 +50,7 @@ class _LanguageScreenState extends State<LanguageScreen> {
           child: Column(
             children: _languages.map((language) {
               final isSelected = _selectedLanguage == language['name'];
+              final available = language['code'] == 'tr';
               return Column(
                 children: [
                   ListTile(
@@ -65,15 +66,28 @@ class _LanguageScreenState extends State<LanguageScreen> {
                         color: AppColors.getPrimaryText(context),
                       ),
                     ),
+                    subtitle: available
+                        ? null
+                        : Text(
+                            'Yakında',
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              color: AppColors.getSecondaryText(context),
+                            ),
+                          ),
                     trailing: isSelected
                         ? Icon(Icons.check_circle, color: AppColors.primaryGreen)
                         : null,
-                    onTap: () {
-                      setState(() {
-                        _selectedLanguage = language['name']!;
-                      });
-                      Navigator.pop(context, language['name']);
-                    },
+                    // Uygulama şu an yalnızca Türkçe; diğer diller henüz eklenmedi
+                    enabled: available,
+                    onTap: !available
+                        ? null
+                        : () {
+                            setState(() {
+                              _selectedLanguage = language['name']!;
+                            });
+                            Navigator.pop(context, language['name']);
+                          },
                   ),
                   if (language != _languages.last)
                     Divider(
