@@ -6,6 +6,7 @@ import 'package:fl_chart/fl_chart.dart';
 import '../services/chat_service.dart';
 import '../services/nutrition_calculator_service.dart';
 import '../services/supabase_helper.dart';
+import '../theme/app_colors.dart';
 
 class FoodAnalysisScreen extends StatefulWidget {
   final Map<String, dynamic> foodData;
@@ -27,11 +28,9 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
   final supabase = Supabase.instance.client;
   final ChatService _chatService = ChatService();
   bool _saving = false;
+  // ignore: unused_field
   bool _loadingFunnyComment = false; // Esprili yorum yükleniyor mu
   final Color _mintColor = const Color(0xFF4CAF50); // Daha açık yeşil
-  final Color _softGreen = const Color(0xFFE8F5E9); // Pastel yeşil
-  final Color _softBlue = const Color(0xFFE3F2FD); // Pastel mavi
-  final Color _softGrey = const Color(0xFFF5F5F5); // Açık gri
   int _dailyCalorieTarget = 2000; // Varsayılan, gerçekte Supabase'den gelecek
   int _targetWater = 8; // Günlük su hedefi (bardak)
   final SupabaseHelper _supabaseHelper = SupabaseHelper();
@@ -137,6 +136,69 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
     return (calories.toDouble() / _dailyCalorieTarget * 100).clamp(0.0, 100.0);
   }
 
+  // ---- Tema renkleri (açık/koyu uyumlu) ----
+  Color get _bg => AppColors.getBackground(context);
+  Color get _cardBg => AppColors.getCardBackground(context);
+  Color get _text => AppColors.getPrimaryText(context);
+  Color get _sub => AppColors.getSecondaryText(context);
+  Color get _border => AppColors.getBorderDivider(context);
+  Color get _brand => AppColors.primaryGreen;
+
+  Widget _card({
+    required Widget child,
+    Color? color,
+    Color? borderColor,
+    EdgeInsets padding = const EdgeInsets.all(16),
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color ?? _cardBg,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: borderColor ?? _border),
+      ),
+      child: child,
+    );
+  }
+
+  Widget _pill(String text, {Color? bg, Color? fg}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: bg ?? _brand.withOpacity(0.10),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: GoogleFonts.inter(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w500,
+          color: fg ?? _brand,
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionTitle(String title, {IconData? icon, Color? color}) {
+    return Row(
+      children: [
+        if (icon != null) ...[
+          Icon(icon, size: 18, color: color ?? _brand),
+          const SizedBox(width: 8),
+        ],
+        Text(
+          title,
+          style: GoogleFonts.inter(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: color ?? _text,
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final confidence = ((widget.foodData['confidence'] ?? 0.8) as num).toDouble();
@@ -150,181 +212,169 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
     final aiSummary = widget.foodData['ai_summary']?.toString() ?? '';
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: _bg,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: _bg,
         elevation: 0,
+        scrolledUnderElevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: _mintColor),
+          icon: Icon(Icons.arrow_back_ios_new_rounded, color: _text, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Besin Analizi',
           style: GoogleFonts.inter(
-            color: Colors.black87,
-            fontWeight: FontWeight.w600,
+            color: _text,
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
           ),
         ),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Fotoğraf Önizleme
+            // Fotoğraf
             if (widget.imageFile != null) ...[
-              Container(
-                height: 200,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.04),
-                      blurRadius: 12,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.file(
-                    widget.imageFile!,
-                    fit: BoxFit.cover,
-                  ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: SizedBox(
+                  height: 180,
+                  width: double.infinity,
+                  child: Image.file(widget.imageFile!, fit: BoxFit.cover),
                 ),
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 16),
             ],
 
-            // Yemek Adı + Güven Skoru + Alternatifler
+            // Yemek adı + güven + alternatifler
             _buildFoodNameSection(
               widget.foodData['name']?.toString() ?? 'Bilinmeyen Yemek',
               confidence,
               alternatives,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
 
-            // Sağlık Skoru
-            _buildHealthScoreCard(healthScore.toInt()),
-            const SizedBox(height: 24),
+            // Özet: sağlık skoru + kalori + porsiyon + su
+            _buildSummaryCard(healthScore.toInt(), portion),
+            const SizedBox(height: 12),
 
-            // Porsiyon Bilgisi
-            _buildPortionCard(portion),
-            const SizedBox(height: 24),
+            // Besin değerleri + makro dağılımı
+            _buildNutritionCard(),
+            const SizedBox(height: 12),
 
-            // Günlük Kalori Hedefine Etkisi
-            _buildCalorieImpactCard(),
-            const SizedBox(height: 24),
-
-            // Su Analizi
-            _buildWaterAnalysisCard(),
-            const SizedBox(height: 24),
-
-            // Besin Değerleri (Kalori, Protein, Karbonhidrat, Yağ, Lif, Şeker)
-            _buildNutritionValuesSection(),
-            const SizedBox(height: 24),
-
-            // Makro Dağılımı Pie Chart
-            _buildMacroChart(),
-            const SizedBox(height: 24),
-
-            // Malzemeler (Ana + Üst)
-            if (mainIngredients.isNotEmpty || toppingIngredients.isNotEmpty)
+            // Malzemeler
+            if (mainIngredients.isNotEmpty || toppingIngredients.isNotEmpty) ...[
               _buildIngredientsSection(mainIngredients, toppingIngredients),
-            if (mainIngredients.isNotEmpty || toppingIngredients.isNotEmpty)
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
+            ],
 
-            // Alerjen Uyarıları
-            if (allergens.isNotEmpty) _buildAllergenWarnings(allergens),
-            if (allergens.isNotEmpty) const SizedBox(height: 24),
+            // Alerjenler
+            if (allergens.isNotEmpty) ...[
+              _buildAllergenWarnings(allergens),
+              const SizedBox(height: 12),
+            ],
 
-            // Daha Sağlıklı Alternatif
-            if (healthierAlternative.isNotEmpty)
-              _buildHealthierAlternativeCard(healthierAlternative),
-            if (healthierAlternative.isNotEmpty) const SizedBox(height: 24),
-
-            // AI Özet Yorumu
-            if (aiSummary.isNotEmpty) _buildAISummaryCard(aiSummary),
-            if (aiSummary.isNotEmpty) const SizedBox(height: 24),
-
-            // "Yemeğimle Dalga Geç 😄" Butonu
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: _loadingFunnyComment ? null : () => _showFunnyComment(context),
-                borderRadius: BorderRadius.circular(18),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [
-                        _mintColor.withOpacity(0.85),
-                        _mintColor.withOpacity(0.75),
-                      ],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _mintColor.withOpacity(0.25),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (_loadingFunnyComment)
-                        const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                          ),
-                        )
-                      else
-                        const Text(
-                          '😄',
-                          style: TextStyle(fontSize: 22),
-                        ),
-                      const SizedBox(width: 12),
-                      Text(
-                        _loadingFunnyComment ? 'Yorum hazırlanıyor...' : 'Yemeğimle Dalga Geç 😄',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+            // Daha sağlıklı alternatif
+            if (healthierAlternative.isNotEmpty) ...[
+              _buildInsightCard(
+                title: 'Daha Sağlıklı Alternatif',
+                icon: Icons.lightbulb_outline_rounded,
+                color: _brand,
+                text: healthierAlternative,
               ),
-            ),
-            const SizedBox(height: 20),
-            
-            // Günlüğe Ekle Butonu
-            SizedBox(
+              const SizedBox(height: 12),
+            ],
+
+            // AI özeti
+            if (aiSummary.isNotEmpty) ...[
+              _buildInsightCard(
+                title: 'AI Özet Yorumu',
+                icon: Icons.auto_awesome_rounded,
+                color: const Color(0xFF3B8DBD),
+                text: aiSummary,
+              ),
+              const SizedBox(height: 12),
+            ],
+
+            // "Yemeğimle Dalga Geç" butonu şimdilik kapalı
+            // Material(
+            //   color: Colors.transparent,
+            //   child: InkWell(
+            //     onTap: _loadingFunnyComment ? null : () => _showFunnyComment(context),
+            //     borderRadius: BorderRadius.circular(18),
+            //     child: Container(
+            //       width: double.infinity,
+            //       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+            //       decoration: BoxDecoration(
+            //         color: _mintColor,
+            //         borderRadius: BorderRadius.circular(18),
+            //       ),
+            //       child: Row(
+            //         mainAxisAlignment: MainAxisAlignment.center,
+            //         children: [
+            //           if (_loadingFunnyComment)
+            //             const SizedBox(
+            //               width: 18,
+            //               height: 18,
+            //               child: CircularProgressIndicator(
+            //                 strokeWidth: 2,
+            //                 valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+            //               ),
+            //             )
+            //           else
+            //             const Text('😄', style: TextStyle(fontSize: 22)),
+            //           const SizedBox(width: 12),
+            //           Text(
+            //             _loadingFunnyComment ? 'Yorum hazırlanıyor...' : 'Yemeğimle Dalga Geç 😄',
+            //             style: GoogleFonts.inter(
+            //               fontSize: 16,
+            //               fontWeight: FontWeight.w600,
+            //               color: Colors.white,
+            //             ),
+            //           ),
+            //         ],
+            //       ),
+            //     ),
+            //   ),
+            // ),
+          ],
+        ),
+      ),
+      // Günlüğe Ekle butonu her zaman görünür
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: _bg,
+          border: Border(top: BorderSide(color: _border)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            child: SizedBox(
               width: double.infinity,
-              height: 56,
+              height: 50,
               child: ElevatedButton(
                 onPressed: _saving ? null : addToDiary,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _mintColor,
+                  backgroundColor: _brand,
                   disabledBackgroundColor: Colors.grey.shade300,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  elevation: 2,
+                  elevation: 0,
                 ),
                 child: _saving
-                    ? const CircularProgressIndicator(color: Colors.white)
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2.5,
+                        ),
+                      )
                     : Text(
                         'Günlüğe Ekle',
                         style: GoogleFonts.inter(
@@ -335,8 +385,7 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
                       ),
               ),
             ),
-            const SizedBox(height: 20),
-          ],
+          ),
         ),
       ),
     );
@@ -347,34 +396,38 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Text(
                 name,
                 style: GoogleFonts.inter(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.4,
+                  height: 1.2,
+                  color: _text,
                 ),
               ),
             ),
+            const SizedBox(width: 10),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: _mintColor.withOpacity(0.1),
+                color: _brand.withOpacity(0.10),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.verified, color: _mintColor, size: 16),
+                  Icon(Icons.verified_rounded, color: _brand, size: 14),
                   const SizedBox(width: 4),
                   Text(
                     '${(confidence * 100).toInt()}%',
                     style: GoogleFonts.inter(
                       fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: _mintColor,
+                      fontWeight: FontWeight.w700,
+                      color: _brand,
                     ),
                   ),
                 ],
@@ -383,317 +436,154 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
           ],
         ),
         if (alternatives.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(
-            'Alternatif Öneriler:',
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              color: Colors.black54,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 10),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: alternatives
-                .take(3)
-                .map((alt) => Chip(
-                      label: Text(
-                        alt.toString(),
-                        style: GoogleFonts.inter(fontSize: 11),
-                      ),
-                      backgroundColor: Colors.grey.shade100,
-                      labelStyle: GoogleFonts.inter(color: Colors.black87),
-                    ))
-                .toList(),
+            spacing: 6,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'Benzer:',
+                style: GoogleFonts.inter(fontSize: 12.5, color: _sub),
+              ),
+              ...alternatives.take(3).map(
+                    (alt) => _pill(
+                      alt.toString(),
+                      bg: _border.withOpacity(0.6),
+                      fg: _text,
+                    ),
+                  ),
+            ],
           ),
         ],
       ],
     );
   }
 
-  Widget _buildHealthScoreCard(int score) {
-    final color = _getHealthScoreColor(score);
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: color.withOpacity(0.2), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 70,
-            height: 70,
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
-              shape: BoxShape.circle,
-              border: Border.all(color: color.withOpacity(0.3), width: 2),
-            ),
-            child: Center(
-              child: Text(
-                '$score',
-                style: GoogleFonts.inter(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 20),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Sağlık Skoru',
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                LinearProgressIndicator(
-                  value: score / 100,
-                  backgroundColor: Colors.grey.shade200,
-                  valueColor: AlwaysStoppedAnimation<Color>(color),
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(3),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPortionCard(String portion) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: _softGrey,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200, width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.02),
-            blurRadius: 6,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: _mintColor.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(Icons.restaurant, color: _mintColor, size: 22),
-          ),
-          const SizedBox(width: 16),
-          Text(
-            'Porsiyon: $portion',
-            style: GoogleFonts.inter(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              color: Colors.black87,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCalorieImpactCard() {
+  Widget _buildSummaryCard(int score, String portion) {
+    final scoreColor = _getHealthScoreColor(score);
     final percentage = _getCaloriePercentage();
     final calories = (widget.foodData['calories'] ?? 0) as num;
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: _softGreen,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: _mintColor.withOpacity(0.2), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Günlük Kalori Hedefine Etkisi',
-            style: GoogleFonts.inter(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${calories.toInt()} kcal',
-                      style: GoogleFonts.inter(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: _mintColor,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Günlük hedefin %${percentage.toStringAsFixed(1)}',
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: Colors.black54,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                width: 70,
-                height: 70,
-                child: CircularProgressIndicator(
-                  value: percentage / 100,
-                  backgroundColor: Colors.grey.shade200,
-                  valueColor: AlwaysStoppedAnimation<Color>(_mintColor),
-                  strokeWidth: 5,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildWaterAnalysisCard() {
-    // Yemeğin su içeriğini hesapla (yaklaşık olarak)
-    // Genel olarak yemeklerin %60-80'i sudur, ama burada basit bir hesaplama yapacağız
+    // Yaklaşık su içeriği (bardak) - mevcut hesaplama korunuyor
     final protein = ((widget.foodData['protein'] ?? 0) as num).toDouble();
     final carbs = ((widget.foodData['carbs'] ?? 0) as num).toDouble();
     final fat = ((widget.foodData['fat'] ?? 0) as num).toDouble();
-    
-    // Yaklaşık su içeriği hesaplama (gram cinsinden)
-    // Protein, karbonhidrat ve yağ içeren yemeklerin su içeriği genelde %50-70 arasındadır
-    // Basit bir formül: Toplam ağırlık tahmini (protein + carbs + fat + su)
-    // Su içeriği = toplam ağırlık × 0.6 (ortalama)
-    final estimatedWeight = (protein + carbs + fat) * 1.5; // Yaklaşık toplam ağırlık
-    final estimatedWaterContent = estimatedWeight * 0.6; // %60 su içeriği
-    
-    // Bardak sayısına çevir (1 bardak ≈ 250 ml ≈ 250 g su)
-    final waterInCups = (estimatedWaterContent / 250).clamp(0.0, 5.0);
-    
-    // Günlük su hedefine etkisi (yüzde)
-    final waterPercentage = _targetWater > 0 ? (waterInCups / _targetWater * 100).clamp(0.0, 100.0) : 0.0;
-    
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: _softBlue,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: _softBlue.withOpacity(0.3), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+    final estimatedWeight = (protein + carbs + fat) * 1.5;
+    final waterInCups = (estimatedWeight * 0.6 / 250).clamp(0.0, 5.0);
+    final waterPercentage =
+        _targetWater > 0 ? (waterInCups / _targetWater * 100).clamp(0.0, 100.0) : 0.0;
+
+    return _card(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: _softBlue.withOpacity(0.5),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(
-                  Icons.water_drop,
-                  color: const Color(0xFF2196F3),
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Su Analizi',
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+              // Sağlık skoru halkası
+              SizedBox(
+                width: 76,
+                height: 76,
+                child: Stack(
+                  alignment: Alignment.center,
                   children: [
-                    Text(
-                      '~${waterInCups.toStringAsFixed(1)} bardak',
-                      style: GoogleFonts.inter(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF2196F3),
+                    SizedBox.expand(
+                      child: CircularProgressIndicator(
+                        value: score / 100,
+                        strokeWidth: 7,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: scoreColor.withOpacity(0.15),
+                        valueColor: AlwaysStoppedAnimation<Color>(scoreColor),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Günlük hedefin %${waterPercentage.toStringAsFixed(1)}',
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        color: Colors.black54,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Günlük su hedefi: $_targetWater bardak',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        color: Colors.black54,
-                        fontStyle: FontStyle.italic,
-                      ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '$score',
+                          style: GoogleFonts.inter(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: scoreColor,
+                            height: 1.0,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Sağlık',
+                          style: GoogleFonts.inter(fontSize: 10, color: _sub),
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              Container(
-                width: 70,
-                height: 70,
-                child: CircularProgressIndicator(
-                  value: waterPercentage / 100,
-                  backgroundColor: Colors.grey.shade200,
-                  valueColor: AlwaysStoppedAnimation<Color>(const Color(0xFF2196F3)),
-                  strokeWidth: 5,
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          '${calories.toInt()}',
+                          style: GoogleFonts.inter(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            height: 1.0,
+                            color: _text,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 3),
+                          child: Text(
+                            'kcal',
+                            style: GoogleFonts.inter(fontSize: 13, color: _sub),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        value: percentage / 100,
+                        minHeight: 6,
+                        backgroundColor: _brand.withOpacity(0.12),
+                        valueColor: AlwaysStoppedAnimation<Color>(_brand),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Günlük hedefin %${percentage.toStringAsFixed(0)}',
+                      style: GoogleFonts.inter(fontSize: 12, color: _sub),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Divider(height: 1, color: _border),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _infoTile(
+                  Icons.restaurant_menu_rounded,
+                  _brand,
+                  'Porsiyon',
+                  portion,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _infoTile(
+                  Icons.water_drop_rounded,
+                  const Color(0xFF3B8DBD),
+                  'Su içeriği',
+                  '~${waterInCups.toStringAsFixed(1)} bardak · %${waterPercentage.toStringAsFixed(0)}',
                 ),
               ),
             ],
@@ -703,374 +593,246 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
     );
   }
 
-  Widget _buildNutritionValuesSection() {
-    return Column(
+  Widget _infoTile(IconData icon, Color color, String label, String value) {
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Besin Değerleri',
-          style: GoogleFonts.inter(
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
+        Container(
+          padding: const EdgeInsets.all(7),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(10),
           ),
+          child: Icon(icon, color: color, size: 16),
         ),
-        const SizedBox(height: 16),
-        GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          childAspectRatio: 1.1,
-          children: [
-            _buildNutritionCard('Kalori', '${widget.foodData['calories'] ?? 0}', 'kcal', const Color(0xFFFFB3BA), Icons.local_fire_department),
-            _buildNutritionCard('Protein', '${widget.foodData['protein'] ?? 0}', 'g', const Color(0xFFBBDEFB), Icons.fitness_center),
-            _buildNutritionCard('Karbonhidrat', '${widget.foodData['carbs'] ?? 0}', 'g', const Color(0xFFFFE0B2), Icons.energy_savings_leaf),
-            _buildNutritionCard('Yağ', '${widget.foodData['fat'] ?? 0}', 'g', const Color(0xFFC5CAE9), Icons.water_drop),
-            _buildNutritionCard('Lif', '${widget.foodData['fiber'] ?? 0}', 'g', const Color(0xFFC8E6C9), Icons.eco),
-            _buildNutritionCard('Şeker', '${widget.foodData['sugar'] ?? 0}', 'g', const Color(0xFFFFE0B2), Icons.cake),
-          ],
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: GoogleFonts.inter(fontSize: 11, color: _sub)),
+              const SizedBox(height: 1),
+              Text(
+                value,
+                style: GoogleFonts.inter(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: _text,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildNutritionCard(String label, String value, String unit, Color color, IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3), width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.25),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, color: color.withOpacity(0.9), size: 20),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(
-                child: Text(
-                  value,
-                  style: GoogleFonts.inter(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 2),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 2),
-                child: Text(
-                  unit,
-                  style: GoogleFonts.inter(
-                    fontSize: 10,
-                    color: Colors.black54,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: GoogleFonts.inter(
-              fontSize: 11,
-              color: Colors.black54,
-              fontWeight: FontWeight.w500,
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _buildNutritionCard() {
+    final proteinG = ((widget.foodData['protein'] ?? 0) as num).toDouble();
+    final carbsG = ((widget.foodData['carbs'] ?? 0) as num).toDouble();
+    final fatG = ((widget.foodData['fat'] ?? 0) as num).toDouble();
+    final fiber = widget.foodData['fiber'] ?? 0;
+    final sugar = widget.foodData['sugar'] ?? 0;
 
-  Widget _buildMacroChart() {
-    final protein = ((widget.foodData['protein'] ?? 0) as num).toDouble() * 4; // 1g protein = 4 kcal
-    final carbs = ((widget.foodData['carbs'] ?? 0) as num).toDouble() * 4; // 1g carbs = 4 kcal
-    final fat = ((widget.foodData['fat'] ?? 0) as num).toDouble() * 9; // 1g fat = 9 kcal
-    final total = protein + carbs + fat;
-    
-    if (total == 0) {
-      return const SizedBox.shrink();
-    }
+    // Kalori katkısı (1g protein/karb = 4 kcal, 1g yağ = 9 kcal)
+    final proteinK = proteinG * 4;
+    final carbsK = carbsG * 4;
+    final fatK = fatG * 9;
+    final total = proteinK + carbsK + fatK;
 
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.grey.shade200, width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+    const proteinColor = Color(0xFF4A90D9);
+    const carbsColor = Color(0xFFF5A623);
+    const fatColor = Color(0xFF8E6FD8);
+
+    PieChartSectionData section(double v, Color c) => PieChartSectionData(
+          value: v,
+          color: c,
+          radius: 16,
+          showTitle: false,
+        );
+
+    return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Makro Dağılımı',
-            style: GoogleFonts.inter(
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 24),
-          SizedBox(
-            height: 200,
-            child: Row(
+          _sectionTitle('Besin Değerleri'),
+          const SizedBox(height: 14),
+          if (total > 0)
+            Row(
               children: [
-                Expanded(
-                  child: PieChart(
-                    PieChartData(
-                      sections: [
-                        PieChartSectionData(
-                          value: protein,
-                          title: '${(protein / total * 100).toStringAsFixed(0)}%',
-                          color: const Color(0xFF90CAF9),
-                          radius: 80,
-                          titleStyle: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
+                SizedBox(
+                  width: 112,
+                  height: 112,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      PieChart(
+                        PieChartData(
+                          sections: [
+                            section(proteinK, proteinColor),
+                            section(carbsK, carbsColor),
+                            section(fatK, fatColor),
+                          ],
+                          sectionsSpace: 2,
+                          centerSpaceRadius: 38,
                         ),
-                        PieChartSectionData(
-                          value: carbs,
-                          title: '${(carbs / total * 100).toStringAsFixed(0)}%',
-                          color: const Color(0xFFFFCC80),
-                          radius: 80,
-                          titleStyle: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                      ),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${widget.foodData['calories'] ?? 0}',
+                            style: GoogleFonts.inter(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: _text,
+                              height: 1.0,
+                            ),
                           ),
-                        ),
-                        PieChartSectionData(
-                          value: fat,
-                          title: '${(fat / total * 100).toStringAsFixed(0)}%',
-                          color: const Color(0xFFA5D6A7),
-                          radius: 80,
-                          titleStyle: GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                      sectionsSpace: 2,
-                      centerSpaceRadius: 50,
-                    ),
+                          Text('kcal', style: GoogleFonts.inter(fontSize: 10, color: _sub)),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 18),
                 Expanded(
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildLegendItem('Protein', const Color(0xFF90CAF9), protein / total),
-                      const SizedBox(height: 14),
-                      _buildLegendItem('Karbonhidrat', const Color(0xFFFFCC80), carbs / total),
-                      const SizedBox(height: 14),
-                      _buildLegendItem('Yağ', const Color(0xFFA5D6A7), fat / total),
+                      _macroRow('Protein', proteinG, proteinK / total, proteinColor),
+                      const SizedBox(height: 12),
+                      _macroRow('Karbonhidrat', carbsG, carbsK / total, carbsColor),
+                      const SizedBox(height: 12),
+                      _macroRow('Yağ', fatG, fatK / total, fatColor),
                     ],
                   ),
                 ),
               ],
             ),
+          if (total > 0) ...[
+            const SizedBox(height: 14),
+            Divider(height: 1, color: _border),
+            const SizedBox(height: 12),
+          ],
+          Row(
+            children: [
+              Expanded(child: _miniStat(Icons.eco_rounded, 'Lif', '$fiber g')),
+              const SizedBox(width: 10),
+              Expanded(child: _miniStat(Icons.cake_rounded, 'Şeker', '$sugar g')),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildLegendItem(String label, Color color, double percentage) {
+  Widget _macroRow(String label, double grams, double ratio, Color color) {
     return Row(
       children: [
         Container(
-          width: 16,
-          height: 16,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            label,
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              color: Colors.black87,
-            ),
-          ),
+          child: Text(label, style: GoogleFonts.inter(fontSize: 13, color: _text)),
         ),
         Text(
-          '${(percentage * 100).toStringAsFixed(0)}%',
+          '${grams.toStringAsFixed(0)} g',
           style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: _text,
+          ),
+        ),
+        SizedBox(
+          width: 40,
+          child: Text(
+            '${(ratio * 100).toStringAsFixed(0)}%',
+            textAlign: TextAlign.right,
+            style: GoogleFonts.inter(fontSize: 12, color: _sub),
           ),
         ),
       ],
+    );
+  }
+
+  Widget _miniStat(IconData icon, String label, String value) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: _border.withOpacity(0.35),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: _sub),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(label, style: GoogleFonts.inter(fontSize: 12.5, color: _sub)),
+          ),
+          Text(
+            value,
+            style: GoogleFonts.inter(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: _text,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildIngredientsSection(List mainIngredients, List toppingIngredients) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Malzemeler',
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-            color: Colors.black87,
-          ),
-        ),
-        const SizedBox(height: 12),
-        if (mainIngredients.isNotEmpty) ...[
-          Text(
-            'Ana Malzemeler',
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: Colors.black54,
+    return _card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _sectionTitle('Malzemeler'),
+          if (mainIngredients.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('Ana', style: GoogleFonts.inter(fontSize: 11.5, color: _sub)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: mainIngredients.map((e) => _pill(e.toString())).toList(),
             ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: mainIngredients
-                .map((ingredient) => Chip(
-                      label: Text(
-                        ingredient.toString(),
-                        style: GoogleFonts.inter(fontSize: 12),
-                      ),
-                      backgroundColor: _mintColor.withOpacity(0.1),
-                      labelStyle: GoogleFonts.inter(color: _mintColor),
-                    ))
-                .toList(),
-          ),
-          const SizedBox(height: 16),
-        ],
-        if (toppingIngredients.isNotEmpty) ...[
-          Text(
-            'Üst Malzemeler',
-            style: GoogleFonts.inter(
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-              color: Colors.black54,
+          ],
+          if (toppingIngredients.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text('Üzeri', style: GoogleFonts.inter(fontSize: 11.5, color: _sub)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: toppingIngredients
+                  .map((e) => _pill(e.toString(), bg: _border.withOpacity(0.6), fg: _text))
+                  .toList(),
             ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: toppingIngredients
-                .map((ingredient) => Chip(
-                      label: Text(
-                        ingredient.toString(),
-                        style: GoogleFonts.inter(fontSize: 12),
-                      ),
-                      backgroundColor: Colors.grey.shade100,
-                      labelStyle: GoogleFonts.inter(color: Colors.black87),
-                    ))
-                .toList(),
-          ),
+          ],
         ],
-      ],
+      ),
     );
   }
 
   Widget _buildAllergenWarnings(List allergens) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: const Color(0xFFFFEBEE),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFFFCDD2), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+    const red = Color(0xFFD94F5C);
+    return _card(
+      color: red.withOpacity(0.07),
+      borderColor: red.withOpacity(0.25),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFCDD2),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(Icons.warning_amber_rounded, color: const Color(0xFFE91E63), size: 20),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Alerjen Uyarıları',
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFFE91E63),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
+          _sectionTitle('Alerjen Uyarıları', icon: Icons.warning_amber_rounded, color: red),
+          const SizedBox(height: 12),
           Wrap(
-            spacing: 10,
-            runSpacing: 10,
+            spacing: 6,
+            runSpacing: 6,
             children: allergens
-                .map((allergen) => Chip(
-                      label: Text(
-                        allergen.toString(),
-                        style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
-                      ),
-                      backgroundColor: const Color(0xFFFFCDD2),
-                      labelStyle: GoogleFonts.inter(color: const Color(0xFFE91E63)),
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    ))
+                .map((a) => _pill(a.toString(), bg: red.withOpacity(0.12), fg: red))
                 .toList(),
           ),
         ],
@@ -1078,113 +840,31 @@ class _FoodAnalysisScreenState extends State<FoodAnalysisScreen> {
     );
   }
 
-  Widget _buildHealthierAlternativeCard(String alternative) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: _softGreen,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: _mintColor.withOpacity(0.2), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
+  Widget _buildInsightCard({
+    required String title,
+    required IconData icon,
+    required Color color,
+    required String text,
+  }) {
+    return _card(
+      color: color.withOpacity(0.07),
+      borderColor: color.withOpacity(0.2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: _mintColor.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(Icons.lightbulb, color: _mintColor, size: 20),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'Daha Sağlıklı Alternatif',
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: _mintColor,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
+          _sectionTitle(title, icon: icon, color: color),
+          const SizedBox(height: 10),
           Text(
-            alternative,
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              color: Colors.black87,
-              height: 1.7,
-            ),
+            text,
+            style: GoogleFonts.inter(fontSize: 13.5, color: _text, height: 1.55),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildAISummaryCard(String summary) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: _softBlue,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFF90CAF9).withOpacity(0.3), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF90CAF9).withOpacity(0.2),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(Icons.psychology, color: const Color(0xFF1976D2), size: 20),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'AI Özet Yorumu',
-                style: GoogleFonts.inter(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: const Color(0xFF1976D2),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Text(
-            summary,
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              color: Colors.black87,
-              height: 1.7,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-  
-  // Esprili yorum göster
+  // Esprili yorum göster (buton şimdilik kapalı)
+  // ignore: unused_element
   Future<void> _showFunnyComment(BuildContext context) async {
     setState(() => _loadingFunnyComment = true);
     
@@ -1235,6 +915,7 @@ Sadece yorumu yaz, başlık veya açıklama ekleme.''';
   }
   
   // Esprili yorum dialog'u göster
+  // ignore: unused_element
   void _showFunnyCommentDialog(BuildContext context, String comment) {
     showModalBottomSheet(
       context: context,
