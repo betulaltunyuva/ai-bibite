@@ -787,7 +787,7 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
           // Sade üst çubuk: tarif kısayolu + sohbeti sil
           if (_messages.isNotEmpty)
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(color: AppColors.getBorderDivider(context)),
@@ -795,16 +795,63 @@ class _ChatTabState extends State<ChatTab> with AutomaticKeepAliveClientMixin {
               ),
               child: Row(
                 children: [
-                  TextButton.icon(
-                    onPressed: _loading ? null : _openIngredientPicker,
-                    icon: Icon(Icons.kitchen_rounded,
-                        size: 18, color: AppColors.primaryGreen),
-                    label: Text(
-                      'Elimdekilerle tarif',
-                      style: GoogleFonts.inter(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.primaryGreen,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(22),
+                        onTap: _loading ? null : _openIngredientPicker,
+                        child: Ink(
+                          padding: const EdgeInsets.fromLTRB(10, 7, 14, 7),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: _loading
+                                  ? [
+                                      AppColors.primaryGreen.withOpacity(0.5),
+                                      AppColors.primaryGreen.withOpacity(0.4),
+                                    ]
+                                  : [
+                                      AppColors.primaryGreen,
+                                      Color.lerp(AppColors.primaryGreen, Colors.black, 0.2)!,
+                                    ],
+                            ),
+                            borderRadius: BorderRadius.circular(22),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primaryGreen.withOpacity(0.28),
+                                blurRadius: 8,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(5),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.22),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(Icons.kitchen_rounded,
+                                    size: 16, color: Colors.white),
+                              ),
+                              const SizedBox(width: 8),
+                              Text(
+                                'Elimdekilerle tarif',
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(Icons.chevron_right_rounded,
+                                  size: 18, color: Colors.white),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ),
