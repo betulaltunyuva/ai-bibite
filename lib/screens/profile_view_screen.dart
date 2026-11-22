@@ -6,6 +6,7 @@ import 'login_screen.dart';
 import 'edit_profile_screen.dart';
 import 'settings_screen.dart';
 import 'support_screen.dart';
+import 'statistics/statistics_screen.dart';
 import '../services/supabase_helper.dart';
 import '../services/nutrition_calculator_service.dart';
 import '../services/user_mood_service.dart' show UserMoodService, MoodType;
@@ -441,6 +442,16 @@ class _ProfileViewScreenState extends State<ProfileViewScreen> {
                                     _loadUserMood();
                                   }
                                 },
+                              ),
+                              _buildDivider(context),
+                              _menuTile(
+                                icon: Icons.bar_chart_rounded,
+                                title: 'İstatistikler',
+                                subtitle: 'Haftalık kalori ve makro özeti',
+                                onTap: () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(builder: (_) => const StatisticsScreen()),
+                                ),
                               ),
                               _buildDivider(context),
                               _menuTile(

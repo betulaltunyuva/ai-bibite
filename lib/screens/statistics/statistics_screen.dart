@@ -106,65 +106,55 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
         weekDates.add(date);
       }
 
-      // Her gün için verileri çek
       final List<Map<String, dynamic>> calorieData = [];
       final List<Map<String, dynamic>> macroData = [];
 
-      for (final date in weekDates) {
-        final dateStr = DateFormat("yyyy-MM-dd").format(date);
-        
-        // O günün tüm yemek kayıtlarını çek
-        final result = await _supabaseHelper.executeQuerySilent(
-          () => supabase
-              .from('meals_history')
-              .select('calories, protein, carbs, fat')
-              .eq('user_id', user.id)
-              .gte('date', '${dateStr}T00:00:00Z')
-              .lte('date', '${dateStr}T23:59:59Z'),
-        );
+      // Son 7 günün kayıtlarını tek sorguda çek.
+      // meals_history.date sütunu 'yyyy-MM-dd' biçiminde metindir; bu yüzden
+      // saat içeren ('T00:00:00Z') karşılaştırma yerine düz tarih aralığı kullanılır.
+      final fmt = DateFormat("yyyy-MM-dd");
+      final startStr = fmt.format(weekDates.first);
+      final endStr = fmt.format(weekDates.last);
 
-        if (result != null) {
-          final meals = result as List<dynamic>;
-          
-          // Günlük toplamları hesapla
-          int totalCalories = 0;
-          double totalProtein = 0;
-          double totalCarbohydrate = 0;
-          double totalFat = 0;
+      final result = await _supabaseHelper.executeQuerySilent(
+        () => supabase
+            .from('meals_history')
+            .select('date, calories, protein, carbs, fat')
+            .eq('user_id', user.id)
+            .gte('date', startStr)
+            .lte('date', endStr),
+      );
 
-          for (var meal in meals) {
-            final mealMap = meal as Map<String, dynamic>;
-            totalCalories += (mealMap['calories'] as num?)?.toInt() ?? 0;
-            totalProtein += (mealMap['protein'] as num?)?.toDouble() ?? 0;
-            totalCarbohydrate += (mealMap['carbs'] as num?)?.toDouble() ?? 0;
-            totalFat += (mealMap['fat'] as num?)?.toDouble() ?? 0;
-          }
-
-          calorieData.add({
-            'date': date,
-            'calories': totalCalories,
-          });
-
-          macroData.add({
-            'date': date,
-            'protein': totalProtein,
-            'carbohydrate': totalCarbohydrate,
-            'fat': totalFat,
-          });
-        } else {
-          // Veri yoksa 0 değerleri ekle
-          calorieData.add({
-            'date': date,
-            'calories': 0,
-          });
-
-          macroData.add({
-            'date': date,
-            'protein': 0.0,
-            'carbohydrate': 0.0,
-            'fat': 0.0,
-          });
+      // Gün gün toplamlar
+      final Map<String, Map<String, num>> totals = {};
+      if (result != null) {
+        for (final meal in (result as List<dynamic>)) {
+          final m = meal as Map<String, dynamic>;
+          final key = m['date']?.toString().split('T').first;
+          if (key == null) continue;
+          final day = totals.putIfAbsent(
+            key,
+            () => {'calories': 0, 'protein': 0.0, 'carbs': 0.0, 'fat': 0.0},
+          );
+          day['calories'] = day['calories']! + ((m['calories'] as num?)?.toInt() ?? 0);
+          day['protein'] = day['protein']! + ((m['protein'] as num?)?.toDouble() ?? 0);
+          day['carbs'] = day['carbs']! + ((m['carbs'] as num?)?.toDouble() ?? 0);
+          day['fat'] = day['fat']! + ((m['fat'] as num?)?.toDouble() ?? 0);
         }
+      }
+
+      for (final date in weekDates) {
+        final day = totals[fmt.format(date)];
+        calorieData.add({
+          'date': date,
+          'calories': (day?['calories'] ?? 0).toInt(),
+        });
+        macroData.add({
+          'date': date,
+          'protein': (day?['protein'] ?? 0).toDouble(),
+          'carbohydrate': (day?['carbs'] ?? 0).toDouble(),
+          'fat': (day?['fat'] ?? 0).toDouble(),
+        });
       }
 
       if (mounted) {

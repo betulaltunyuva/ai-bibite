@@ -15,7 +15,6 @@ class RecommendationsScreen extends StatefulWidget {
 class _RecommendationsScreenState extends State<RecommendationsScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final Color _mintColor = const Color(0xFF2E7D32);
   
   // Widget'ları sabit tutmak için - state korunması için
   late final List<Widget> _tabViews;

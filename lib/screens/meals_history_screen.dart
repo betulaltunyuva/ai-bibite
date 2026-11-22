@@ -461,6 +461,16 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
     final carbs = meal['carbs'] != null ? (meal['carbs'] as num).toDouble() : null;
     final fat = meal['fat'] != null ? (meal['fat'] as num).toDouble() : null;
     final imageUrl = meal['image_url']?.toString();
+    final text = AppColors.getPrimaryText(context);
+    final sub = AppColors.getSecondaryText(context);
+
+    String timeText = '';
+    final createdAt = meal['created_at']?.toString();
+    if (createdAt != null) {
+      try {
+        timeText = DateFormat('HH:mm').format(DateTime.parse(createdAt));
+      } catch (_) {}
+    }
 
     return InkWell(
       onTap: () async {
@@ -477,98 +487,92 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
           _loadMeals();
         }
       },
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(18),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 16),
-        padding: const EdgeInsets.all(15),
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: AppColors.getCardBackground(context),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: AppColors.getBorderDivider(context)),
         ),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Thumbnail (varsa)
-            if (imageUrl != null && imageUrl.isNotEmpty)
-              Container(
-                width: 60,
-                height: 60,
-                margin: const EdgeInsets.only(right: 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: AppColors.getBorderDivider(context),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.network(
-                    imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Icon(Icons.restaurant_menu, color: AppColors.getSecondaryText(context));
-                    },
-                  ),
-                ),
+            // Görsel ya da yer tutucu
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: Container(
+                width: 64,
+                height: 64,
+                color: AppColors.secondaryGreen,
+                child: imageUrl != null && imageUrl.isNotEmpty
+                    ? Image.network(
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Icon(
+                          Icons.restaurant_menu_rounded,
+                          color: AppColors.primaryGreen,
+                        ),
+                      )
+                    : Icon(Icons.restaurant_menu_rounded, color: AppColors.primaryGreen),
               ),
-
-            // İçerik
+            ),
+            const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Yemek Adı
                   Text(
                     mealName,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: text,
                     ),
                   ),
-                  const SizedBox(height: 8),
-
-                  // Kalori
+                  const SizedBox(height: 6),
                   Row(
                     children: [
-                      Icon(Icons.local_fire_department, size: 16, color: Colors.orange.shade400),
+                      Icon(Icons.local_fire_department_rounded,
+                          size: 15, color: Colors.orange.shade400),
                       const SizedBox(width: 4),
                       Text(
                         '$calories kcal',
                         style: GoogleFonts.inter(
-                          fontSize: 14,
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Colors.black87,
+                          color: text,
                         ),
                       ),
+                      if (timeText.isNotEmpty) ...[
+                        const SizedBox(width: 10),
+                        Icon(Icons.schedule_rounded, size: 14, color: sub),
+                        const SizedBox(width: 3),
+                        Text(timeText, style: GoogleFonts.inter(fontSize: 12, color: sub)),
+                      ],
                     ],
                   ),
-                  const SizedBox(height: 8),
-
-                  // Makrolar (varsa)
-                  if (protein != null || carbs != null || fat != null)
+                  if (protein != null || carbs != null || fat != null) ...[
+                    const SizedBox(height: 8),
                     Wrap(
-                      spacing: 8,
+                      spacing: 6,
                       runSpacing: 4,
                       children: [
                         if (protein != null)
-                          _buildMacroChip('Protein', '${protein.toStringAsFixed(1)}g', const Color(0xFFFFB3BA)),
+                          _buildMacroChip('P', '${protein.toStringAsFixed(0)}g', const Color(0xFF4A90D9)),
                         if (carbs != null)
-                          _buildMacroChip('Karbonhidrat', '${carbs.toStringAsFixed(1)}g', const Color(0xFFFFE5B4)),
+                          _buildMacroChip('K', '${carbs.toStringAsFixed(0)}g', const Color(0xFFF5A623)),
                         if (fat != null)
-                          _buildMacroChip('Yağ', '${fat.toStringAsFixed(1)}g', const Color(0xFFB3E5FC)),
+                          _buildMacroChip('Y', '${fat.toStringAsFixed(0)}g', const Color(0xFF8E6FD8)),
                       ],
                     ),
+                  ],
                 ],
               ),
             ),
-            // Tıklanabilir olduğunu gösteren ok ikonu
-            Icon(Icons.chevron_right, color: AppColors.getSecondaryText(context)),
+            Icon(Icons.chevron_right_rounded, color: sub),
           ],
         ),
       ),
@@ -577,17 +581,17 @@ class _MealsHistoryScreenState extends State<MealsHistoryScreen>
 
   Widget _buildMacroChip(String label, String value, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withOpacity(0.12),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        '$label: $value',
+        '$label $value',
         style: GoogleFonts.inter(
           fontSize: 11,
-          fontWeight: FontWeight.w500,
-          color: Colors.black87,
+          fontWeight: FontWeight.w600,
+          color: color,
         ),
       ),
     );

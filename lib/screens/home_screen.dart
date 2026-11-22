@@ -983,103 +983,161 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
   }
 
   Widget _buildCalorieCard(ThemeData theme) {
-    final progress = _dailyCalories / _targetCalories;
+    final progress = (_dailyCalories / _targetCalories).clamp(0.0, 1.0);
     final remaining = _targetCalories - _dailyCalories;
+    final percent = (_dailyCalories / _targetCalories * 100).toInt();
 
     return Container(
-      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppColors.primaryGreen,
-        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          colors: [
+            AppColors.primaryGreen,
+            Color.lerp(AppColors.primaryGreen, Colors.black, 0.22)!,
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(22),
         boxShadow: [AppColors.cardShadow],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Günlük Kalori',
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22),
+        child: Stack(
+          children: [
+            // Dekoratif daireler
+            Positioned(
+              right: -30,
+              top: -30,
+              child: Container(
+                width: 120,
+                height: 120,
                 decoration: BoxDecoration(
-                  color: AppColors.progressFilled.withOpacity(0.3),
-                  borderRadius: BorderRadius.circular(20),
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.07),
                 ),
-                child: Text(
-                  '${(_dailyCalories / _targetCalories * 100).toInt()}%',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+              ),
+            ),
+            Positioned(
+              left: -20,
+              bottom: -40,
+              child: Container(
+                width: 110,
+                height: 110,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.05),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(Icons.local_fire_department_rounded,
+                                color: Colors.white.withOpacity(0.9), size: 18),
+                            const SizedBox(width: 6),
+                            Text(
+                              'Günlük Kalori',
+                              style: GoogleFonts.inter(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              '$_dailyCalories',
+                              style: GoogleFonts.inter(
+                                fontSize: 34,
+                                fontWeight: FontWeight.w800,
+                                height: 1.0,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 3),
+                              child: Text(
+                                '/ $_targetCalories kcal',
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  color: Colors.white.withOpacity(0.85),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.18),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            remaining > 0 ? '$remaining kcal kaldı' : 'Hedef aşıldı! 🎉',
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '* Kalori değerleri tahminidir',
+                          style: GoogleFonts.inter(
+                            fontSize: 10.5,
+                            color: Colors.white.withOpacity(0.7),
+                            fontStyle: FontStyle.italic,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '$_dailyCalories',
-                style: GoogleFonts.inter(
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text(
-                  '/ $_targetCalories kcal',
-                  style: GoogleFonts.inter(
-                    fontSize: 14,
-                    color: Colors.white.withOpacity(0.9),
+                  const SizedBox(width: 12),
+                  SizedBox(
+                    width: 88,
+                    height: 88,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        SizedBox.expand(
+                          child: CircularProgressIndicator(
+                            value: progress,
+                            strokeWidth: 9,
+                            strokeCap: StrokeCap.round,
+                            backgroundColor: Colors.white.withOpacity(0.2),
+                            valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
+                          ),
+                        ),
+                        Text(
+                          '%$percent',
+                          style: GoogleFonts.inter(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          // Custom Progress Bar
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: LinearProgressIndicator(
-              value: progress > 1 ? 1 : progress,
-              minHeight: 8,
-              backgroundColor: AppColors.progressEmpty,
-              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.progressFilled),
             ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            remaining > 0 
-                ? '$remaining kcal kaldı'
-                : 'Hedef aşıldı! 🎉',
-            style: GoogleFonts.inter(
-              fontSize: 13,
-              color: Colors.white.withOpacity(0.95),
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            '* Kalori değerleri tahminidir',
-            style: GoogleFonts.inter(
-              fontSize: 10.5,
-              color: Colors.white.withOpacity(0.8),
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1456,32 +1514,25 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
   int _currentNavIndex = 0;
 
   Widget _buildBottomNavBar(ThemeData theme) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.getCardBackground(context),
-        boxShadow: [AppColors.softShadow],
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+        child: Container(
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: AppColors.getCardBackground(context),
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: AppColors.getBorderDivider(context)),
+            boxShadow: [AppColors.cardShadow],
+          ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Expanded(
-                child: _buildNavItem(theme, Icons.home, 'Ana Sayfa', 0),
-              ),
-              Expanded(
-                child: _buildNavItem(theme, Icons.history, 'Geçmiş', 1),
-              ),
-              Expanded(
-                child: _buildNavItem(theme, Icons.lightbulb, 'Öneriler', 2),
-              ),
-              Expanded(
-                child: _buildNavItem(theme, Icons.restaurant_menu, 'Öğünler', 3),
-              ),
-              Expanded(
-                child: _buildNavItem(theme, Icons.person, 'Profil', 4),
-              ),
+              _buildNavItem(theme, Icons.home_rounded, 'Ana Sayfa', 0),
+              _buildNavItem(theme, Icons.history_rounded, 'Geçmiş', 1),
+              _buildNavItem(theme, Icons.lightbulb_rounded, 'Öneriler', 2),
+              _buildNavItem(theme, Icons.restaurant_menu_rounded, 'Öğünler', 3),
+              _buildNavItem(theme, Icons.person_rounded, 'Profil', 4),
             ],
           ),
         ),
@@ -1491,42 +1542,49 @@ Her öneri çok kısa olsun: maksimum 1 cümle ve 10-15 kelime. Önerileri numar
 
   Widget _buildNavItem(ThemeData theme, IconData icon, String label, int index) {
     final isActive = _currentNavIndex == index;
-    return InkWell(
-      onTap: () {
-        setState(() {
-          _currentNavIndex = index;
-        });
-        _handleNavigation(index);
-      },
-      borderRadius: BorderRadius.circular(12),
-        child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-        decoration: BoxDecoration(
-          color: isActive ? AppColors.secondaryGreen : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              icon,
-              color: isActive ? AppColors.navActive : AppColors.navInactive,
-              size: 22,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: GoogleFonts.inter(
-                fontSize: 10,
-                color: isActive ? AppColors.navActive : AppColors.navInactive,
-                fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+    return Expanded(
+      flex: isActive ? 3 : 2,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          setState(() {
+            _currentNavIndex = index;
+          });
+          _handleNavigation(index);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: isActive ? AppColors.navActive : Colors.transparent,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                icon,
+                color: isActive ? Colors.white : AppColors.navInactive,
+                size: 22,
               ),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+              if (isActive) ...[
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
