@@ -48,3 +48,4 @@ app.*.map.json
 # Firebase config (Firebase Console'dan indirilir, repoya eklenmez)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+flutter_*.png
