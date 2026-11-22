@@ -119,7 +119,7 @@ class _IngredientPickerSheetState extends State<_IngredientPickerSheet> {
         final raw = prefs.getString(_prefKey(m));
         if (raw == null) continue;
         final data = jsonDecode(raw) as Map<String, dynamic>;
-        _selected[m] = {...((data['selected'] as List?) ?? []).map((e) => e.toString())};
+        // Seçimler her açılışta boş başlar; yalnızca elle eklenen malzemeler hatırlanır
         _extras[m] = [...((data['extras'] as List?) ?? []).map((e) => e.toString())];
       }
       if (mounted) setState(() {});
@@ -133,7 +133,7 @@ class _IngredientPickerSheetState extends State<_IngredientPickerSheet> {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(
         _prefKey(m),
-        jsonEncode({'selected': _selected[m]!.toList(), 'extras': _extras[m]}),
+        jsonEncode({'extras': _extras[m]}),
       );
     } catch (_) {}
   }
