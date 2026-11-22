@@ -140,21 +140,6 @@ class SupportScreen extends StatelessWidget {
                 _buildDivider(context),
                 _buildContactTile(
                   context: context,
-                  icon: Icons.phone,
-                  title: 'Telefon',
-                  subtitle: '+90 (555) 123 45 67',
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: const Text('Telefon numarası yakında aktif olacak'),
-                        backgroundColor: AppColors.primaryGreen,
-                      ),
-                    );
-                  },
-                ),
-                _buildDivider(context),
-                _buildContactTile(
-                  context: context,
                   icon: Icons.language,
                   title: 'Web Sitesi',
                   subtitle: 'www.aibibite.com',
